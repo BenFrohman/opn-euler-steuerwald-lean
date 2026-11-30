@@ -1,16 +1,26 @@
-import Mathlib.NumberTheory.ArithmeticFunction
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
-import Mathlib.NumberTheory.Padics.PadicVal
+/-
+Copyright (c) 2026 Benjamin Stanley Frohman. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Benjamin Stanley Frohman
+-/
 
-open scoped ArithmeticFunction
+import Mathlib
+
+/-!
+# Opn.Basic
+
+Lean 4 module. Kernel status: see the Kernel certificate CI run for this commit.
+-/
+
+open ArithmeticFunction
+open scoped ArithmeticFunction.sigma
 open Polynomial
 
 def IsOddPerfect (n : ℕ) : Prop :=
   Odd n ∧ 0 < n ∧ σ 1 n = 2 * n
 
 structure EulerForm (n : ℕ) where
-  p α m : ℕ
+  (p α m : ℕ)
   hp : Nat.Prime p
   hp_mod : p % 4 = 1
   hα_mod : α % 4 = 1
@@ -19,7 +29,7 @@ structure EulerForm (n : ℕ) where
 
 /-- Cyclotomic divisibility: primes dividing Φ_r(q) are r or ≡ 1 mod r. -/
 theorem prime_dvd_cyclotomic {r q ℓ : ℕ} (hr : Nat.Prime r) (hq : Nat.Prime q)
-    (hℓ : Nat.Prime ℓ) (h : ℓ ∣ eval q (cyclotomic r ℤ)) :
+    (hℓ : Nat.Prime ℓ) (h : (ℓ : ℤ) ∣ eval (q : ℤ) (cyclotomic r ℤ)) :
     ℓ = r ∨ ℓ % r = 1 := by
   -- Standard ZMod order argument
   by_cases hℓr : ℓ = r
