@@ -1,9 +1,19 @@
-import Mathlib.NumberTheory.ArithmeticFunction
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
-import Mathlib.NumberTheory.Padics.PadicVal
+/-
+Copyright (c) 2026 Benjamin Stanley Frohman. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Benjamin Stanley Frohman
+-/
 
-open scoped ArithmeticFunction
+import Mathlib
+
+/-!
+# Opn.Basic
+
+Lean 4 module. Kernel status: see the Kernel certificate CI run for this commit.
+-/
+
+open ArithmeticFunction
+open scoped ArithmeticFunction.sigma
 open Polynomial
 
 def IsOddPerfect (n : ℕ) : Prop :=
