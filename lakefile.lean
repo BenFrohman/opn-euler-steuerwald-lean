@@ -14,4 +14,5 @@ require mathlib from git
 
 @[default_target]
 lean_lib «Opn» where
-  -- add library configuration options here
+  -- Sources live under Opn/, not a root Opn.lean
+  globs := #[.submodules `Opn]
