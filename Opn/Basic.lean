@@ -6,7 +6,7 @@ Authors: Benjamin Stanley Frohman
 import Mathlib.NumberTheory.ArithmeticFunction
 import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
-import Mathlib.NumberTheory.Padics.PadicVal
+import Mathlib.NumberTheory.Padics.PadicVal.Basic
 
 open scoped ArithmeticFunction
 open Polynomial
