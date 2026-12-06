@@ -140,9 +140,114 @@ theorem unitary_mul {n a b : ℕ} (ha : a ∣ n) (hca : Nat.Coprime a (n / a)) (
     rw [Nat.mul_comm a b, ← Nat.div_div_eq_div_mul]
     exact Nat.div_dvd_of_dvd (Nat.dvd_div_of_mul_dvd hd')
 
+/-- `(p + 1) / 2 ∣ n` and `q² + q + 1 ∣ n` for ordinary prime factors force `3 ∣ n`. -/
+theorem three_dvd_of_half_succ {n p u : ℕ} (hp : p.Prime) (hp5 : 5 ≤ p) (hn2 : n % 2 = 1)
+    (hu2 : p + 1 = 2 * u) (hu : u ∣ n)
+    (hΦ : ∀ q, q.Prime → q ∣ n → q ≠ p → q ^ 2 + q + 1 ∣ n) : 3 ∣ n := by
+  have hne2 : ∀ q, q ∣ n → q ≠ 2 := by
+    intro q hq h
+    rw [h] at hq
+    omega
+  have hu1 : u ≠ 1 := by omega
+  have hp1 : u.minFac.Prime := Nat.minFac_prime hu1
+  have hp1u : u.minFac ∣ u := Nat.minFac_dvd u
+  have hp1le : u.minFac ≤ u := Nat.minFac_le (by omega)
+  generalize u.minFac = p1 at hp1 hp1u hp1le
+  have hp1n : p1 ∣ n := dvd_trans hp1u hu
+  have hp1p : p1 ≠ p := by omega
+  have hp1two := hp1.two_le
+  have hy : p1 ^ 2 + p1 + 1 ∣ n := hΦ p1 hp1 hp1n hp1p
+  have hyp : p1 ^ 2 + p1 + 1 ≠ p := by
+    intro hyp
+    have h2u : p1 ∣ 2 * u := dvd_mul_of_dvd_right hp1u 2
+    have e : 2 * u = (p1 ^ 2 + p1) + 2 := by omega
+    rw [e] at h2u
+    have hpp : p1 ∣ p1 ^ 2 + p1 := ⟨p1 + 1, by ring⟩
+    have h2 : p1 ∣ 2 := (Nat.dvd_add_right hpp).mp h2u
+    have := Nat.le_of_dvd (by norm_num) h2
+    exact hne2 p1 hp1n (by omega)
+  have hylt : p1 ^ 2 + p1 + 1 < p ^ 2 := by
+    have h1 : (2 * p1 : ℤ) ≤ p + 1 := by exact_mod_cast (show 2 * p1 ≤ p + 1 by omega)
+    have ha : (2 : ℤ) ≤ p1 := by exact_mod_cast hp1two
+    have e2 : (0 : ℤ) ≤ 2 * p1 - 1 := by linarith
+    have e1 : (2 * p1 - 1 : ℤ) ≤ p := by linarith
+    have e3 := mul_self_le_mul_self e2 e1
+    have hz : (p1 : ℤ) ^ 2 + p1 + 1 < (p : ℤ) ^ 2 := by
+      nlinarith [sq_nonneg ((p1 : ℤ) - 2)]
+    exact_mod_cast hz
+  obtain ⟨ℓ, hℓ, hℓy, hℓp⟩ : ∃ ℓ, ℓ.Prime ∧ ℓ ∣ p1 ^ 2 + p1 + 1 ∧ ℓ ≠ p := by
+    by_contra hcon
+    push_neg at hcon
+    obtain ⟨k, hk⟩ : ∃ k, p1 ^ 2 + p1 + 1 = p ^ k :=
+      ⟨_, Nat.eq_prime_pow_of_unique_prime_dvd (by omega) (fun hd hdy => hcon _ hd hdy)⟩
+    rcases (by omega : k = 0 ∨ k = 1 ∨ 2 ≤ k) with h | h | h
+    · subst h
+      rw [pow_zero] at hk
+      omega
+    · subst h
+      rw [pow_one] at hk
+      exact hyp hk
+    · have : p ^ 2 ≤ p ^ k := Nat.pow_le_pow_right hp.pos h
+      omega
+  have hℓn : ℓ ∣ n := dvd_trans hℓy hy
+  rcases prime_dvd_sq_add_self_add_one hℓ hℓy with h | h
+  · rw [← h]; exact hℓn
+  · exact dvd_trans (three_dvd_of_mod_three h) (hΦ ℓ hℓ hℓn hℓp)
+
+set_option maxHeartbeats 400000 in
+/-- The finite chase: `13 ∣ n`, then three ordinary primes with `3 ∣ q² + q + 1`. -/
+theorem chain_contra (n p u : ℕ) (hp : p.Prime) (hp4 : p % 4 = 1) (hp5 : 5 ≤ p)
+    (hn2 : n % 2 = 1) (hu2 : p + 1 = 2 * u) (hu : u ∣ n)
+    (hΦ : ∀ q, q.Prime → q ∣ n → q ≠ p → q ^ 2 + q + 1 ∣ n)
+    (htriple : ∀ a b c, a.Prime → b.Prime → c.Prime → a ≠ b → a ≠ c → b ≠ c →
+      a ∣ n → b ∣ n → c ∣ n → a ≠ p → b ≠ p → c ≠ p →
+      3 ∣ a ^ 2 + a + 1 → 3 ∣ b ^ 2 + b + 1 → 3 ∣ c ^ 2 + c + 1 → 3 ∣ n → False) : False := by
+  have h3n : 3 ∣ n := three_dvd_of_half_succ hp hp5 hn2 hu2 hu hΦ
+  have h3p : (3 : ℕ) ≠ p := by omega
+  have h13n : 13 ∣ n := by
+    have := hΦ 3 Nat.prime_three h3n h3p
+    norm_num at this
+    exact this
+  by_cases hp13 : p = 13
+  · -- `p = 13`: chain 7 → 19 → 127
+    subst hp13
+    have hu7 : u = 7 := by omega
+    subst hu7
+    have h19 : 19 ∣ n := dvd_trans (by norm_num) (hΦ 7 (by norm_num) hu (by norm_num))
+    have h127 : 127 ∣ n := dvd_trans (by norm_num) (hΦ 19 (by norm_num) h19 (by norm_num))
+    exact htriple 7 19 127 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) hu h19 h127 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) h3n
+  have h13p : (13 : ℕ) ≠ p := Ne.symm hp13
+  have h61 : 61 ∣ n := dvd_trans (by norm_num) (hΦ 13 (by norm_num) h13n h13p)
+  by_cases hp61 : p = 61
+  · -- `p = 61`: chain 31 → 331
+    subst hp61
+    have hu31 : u = 31 := by omega
+    subst hu31
+    have h331 : 331 ∣ n := dvd_trans (by norm_num) (hΦ 31 (by norm_num) hu (by norm_num))
+    exact htriple 13 31 331 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) h13n hu h331 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) h3n
+  have h61p : (61 : ℕ) ≠ p := Ne.symm hp61
+  have h97 : 97 ∣ n := dvd_trans (by norm_num) (hΦ 61 (by norm_num) h61 h61p)
+  by_cases hp97 : p = 97
+  · -- `p = 97`: `(p + 1) / 2 = 49`, so `7 ∣ n`
+    subst hp97
+    have hu49 : u = 49 := by omega
+    subst hu49
+    have h7 : 7 ∣ n := dvd_trans (show 7 ∣ 49 by norm_num) hu
+    exact htriple 7 13 61 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) h7 h13n h61 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) h3n
+  have h97p : (97 : ℕ) ≠ p := Ne.symm hp97
+  exact htriple 13 61 97 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) h13n h61 h97 h13p h61p h97p (by norm_num) (by norm_num) (by norm_num) h3n
+
 end Opn
 
 open Opn in
+set_option maxHeartbeats 400000 in
 /-- Steuerwald 1937: no OPN with all ordinary exponents exactly 2. -/
 theorem steuerwald {n : ℕ} (hn : IsOddPerfect n) (ef : EulerForm n)
     (heq : ∀ q ∈ ef.m.primeFactors, n.factorization q = 2) :
@@ -235,8 +340,10 @@ theorem steuerwald {n : ℕ} (hn : IsOddPerfect n) (ef : EulerForm n)
     exact h27n
   -- `(p + 1) / 2 ∣ n`
   obtain ⟨t, ht⟩ : ∃ t, ef.α = 2 * t + 1 := ⟨ef.α / 2, by omega⟩
+  have hmul : σ 1 n = σ 1 (ef.p ^ ef.α) * σ 1 (ef.m ^ 2) := by
+    rw [← isMultiplicative_sigma.map_mul_of_coprime (Nat.Coprime.pow ef.α 2 hcop), ← hn_eq]
   have hp1σ : ef.p + 1 ∣ 2 * n := by
-    rw [← hsig, hn_eq, isMultiplicative_sigma.map_mul_of_coprime (Nat.Coprime.pow ef.α 2 hcop), ht]
+    rw [← hsig, hmul, ht]
     exact dvd_mul_of_dvd_left (succ_dvd_sigma_odd_pow hp t) _
   obtain ⟨u, hu2⟩ : ∃ u, ef.p + 1 = 2 * u := ⟨(ef.p + 1) / 2, by omega⟩
   have hu : u ∣ n := by
@@ -244,95 +351,4 @@ theorem steuerwald {n : ℕ} (hn : IsOddPerfect n) (ef : EulerForm n)
     first
       | exact (Nat.mul_dvd_mul_iff_left (by norm_num : 0 < 2)).mp hp1σ
       | exact Nat.dvd_of_mul_dvd_mul_left (by norm_num : 0 < 2) hp1σ
-  -- primes dividing `n` are odd
-  have hne2 : ∀ q, q ∣ n → q ≠ 2 := by
-    intro q hq h
-    rw [h] at hq
-    omega
-  -- Lemma: `3 ∣ n`
-  have h3n : 3 ∣ n := by
-    have hu1 : u ≠ 1 := by omega
-    set p1 := u.minFac with hp1def
-    have hp1 : p1.Prime := Nat.minFac_prime hu1
-    have hp1u : p1 ∣ u := Nat.minFac_dvd u
-    have hp1le : p1 ≤ u := Nat.minFac_le (by omega)
-    have hp1n : p1 ∣ n := dvd_trans hp1u hu
-    have hp1p : p1 ≠ ef.p := by omega
-    have hp1two := hp1.two_le
-    have hy : p1 ^ 2 + p1 + 1 ∣ n := hΦ p1 hp1 hp1n hp1p
-    have hyp : p1 ^ 2 + p1 + 1 ≠ ef.p := by
-      intro hyp
-      have h2u : p1 ∣ 2 * u := dvd_mul_of_dvd_right hp1u 2
-      have e : 2 * u = (p1 ^ 2 + p1) + 2 := by omega
-      rw [e] at h2u
-      have hpp : p1 ∣ p1 ^ 2 + p1 := ⟨p1 + 1, by ring⟩
-      have h2 : p1 ∣ 2 := (Nat.dvd_add_right hpp).mp h2u
-      have := Nat.le_of_dvd (by norm_num) h2
-      exact hne2 p1 hp1n (by omega)
-    have hylt : p1 ^ 2 + p1 + 1 < ef.p ^ 2 := by
-      have h1 : (2 * p1 : ℤ) ≤ ef.p + 1 := by exact_mod_cast (show 2 * p1 ≤ ef.p + 1 by omega)
-      have ha : (2 : ℤ) ≤ p1 := by exact_mod_cast hp1two
-      have e2 : (0 : ℤ) ≤ 2 * p1 - 1 := by linarith
-      have e1 : (2 * p1 - 1 : ℤ) ≤ ef.p := by linarith
-      have e3 := mul_self_le_mul_self e2 e1
-      have hz : (p1 : ℤ) ^ 2 + p1 + 1 < (ef.p : ℤ) ^ 2 := by
-        nlinarith [sq_nonneg ((p1 : ℤ) - 2)]
-      exact_mod_cast hz
-    obtain ⟨ℓ, hℓ, hℓy, hℓp⟩ : ∃ ℓ, ℓ.Prime ∧ ℓ ∣ p1 ^ 2 + p1 + 1 ∧ ℓ ≠ ef.p := by
-      by_contra hcon
-      push_neg at hcon
-      obtain ⟨k, hk⟩ : ∃ k, p1 ^ 2 + p1 + 1 = ef.p ^ k :=
-        ⟨_, Nat.eq_prime_pow_of_unique_prime_dvd (by omega) (fun hd hdy => hcon _ hd hdy)⟩
-      rcases (by omega : k = 0 ∨ k = 1 ∨ 2 ≤ k) with h | h | h
-      · subst h
-        rw [pow_zero] at hk
-        omega
-      · subst h
-        rw [pow_one] at hk
-        exact hyp hk
-      · have : ef.p ^ 2 ≤ ef.p ^ k := Nat.pow_le_pow_right hp.pos h
-        omega
-    have hℓn : ℓ ∣ n := dvd_trans hℓy hy
-    rcases prime_dvd_sq_add_self_add_one hℓ hℓy with h | h
-    · rw [← h]; exact hℓn
-    · exact dvd_trans (three_dvd_of_mod_three h) (hΦ ℓ hℓ hℓn hℓp)
-  have h3p : (3 : ℕ) ≠ ef.p := by omega
-  have h13n : 13 ∣ n := by
-    have := hΦ 3 Nat.prime_three h3n h3p
-    norm_num at this
-    exact this
-  by_cases hp13 : ef.p = 13
-  · -- `p = 13`: chain 7 → 19 → 127
-    have hu7 : u = 7 := by omega
-    have h7 : 7 ∣ n := by rw [← hu7]; exact hu
-    have h7p : (7 : ℕ) ≠ ef.p := by omega
-    have h19 : 19 ∣ n := dvd_trans (by norm_num) (hΦ 7 (by norm_num) h7 h7p)
-    have h19p : (19 : ℕ) ≠ ef.p := by omega
-    have h127 : 127 ∣ n := dvd_trans (by norm_num) (hΦ 19 (by norm_num) h19 h19p)
-    have h127p : (127 : ℕ) ≠ ef.p := by omega
-    exact htriple 7 19 127 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-      (by norm_num) h7 h19 h127 h7p h19p h127p (by norm_num) (by norm_num) (by norm_num) h3n
-  have h13p : (13 : ℕ) ≠ ef.p := Ne.symm hp13
-  have h61 : 61 ∣ n := dvd_trans (by norm_num) (hΦ 13 (by norm_num) h13n h13p)
-  by_cases hp61 : ef.p = 61
-  · -- `p = 61`: chain 31 → 331
-    have hu31 : u = 31 := by omega
-    have h31 : 31 ∣ n := by rw [← hu31]; exact hu
-    have h31p : (31 : ℕ) ≠ ef.p := by omega
-    have h331 : 331 ∣ n := dvd_trans (by norm_num) (hΦ 31 (by norm_num) h31 h31p)
-    have h331p : (331 : ℕ) ≠ ef.p := by omega
-    exact htriple 13 31 331 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-      (by norm_num) h13n h31 h331 h13p h31p h331p (by norm_num) (by norm_num) (by norm_num) h3n
-  have h61p : (61 : ℕ) ≠ ef.p := Ne.symm hp61
-  have h97 : 97 ∣ n := dvd_trans (by norm_num) (hΦ 61 (by norm_num) h61 h61p)
-  by_cases hp97 : ef.p = 97
-  · -- `p = 97`: `(p + 1) / 2 = 49`, so `7 ∣ n`
-    have hu49 : u = 49 := by omega
-    have h7 : 7 ∣ n :=
-      dvd_trans (show 7 ∣ 49 by norm_num) (show 49 ∣ n by rw [← hu49]; exact hu)
-    have h7p : (7 : ℕ) ≠ ef.p := by omega
-    exact htriple 7 13 61 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-      (by norm_num) h7 h13n h61 h7p h13p h61p (by norm_num) (by norm_num) (by norm_num) h3n
-  have h97p : (97 : ℕ) ≠ ef.p := Ne.symm hp97
-  exact htriple 13 61 97 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num) h13n h61 h97 h13p h61p h97p (by norm_num) (by norm_num) (by norm_num) h3n
+  exact chain_contra n ef.p u hp hp4 hp5 hn2 hu2 hu hΦ htriple
