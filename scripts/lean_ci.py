@@ -145,12 +145,13 @@ def repoModules : List String := [{lst}]
       | some i => if mods.contains (env.header.moduleNames[i.toNat]!).toString then names := names.push n
       | none => pure ()
     | _ => pure ()
-  let mut st : CollectAxioms.State := {{}}
+  -- `Lean.collectAxioms` is the public API (the `CollectAxioms.State` internals moved in Lean 4.30)
+  let mut axs : Array Name := #[]
   for n in names do
-    let (_, s') := ((CollectAxioms.collect n).run env).run st
-    st := s'
+    for a in (← collectAxioms n) do
+      if !axs.contains a then axs := axs.push a
   IO.println s!"AUDIT group={g} modules={{repoModules.length}} theorems={{names.size}}"
-  for a in st.axioms do IO.println s!"AUDIT axiom {{a}}"
+  for a in axs do IO.println s!"AUDIT axiom {{a}}"
   IO.println "AUDIT done"
 '''
         open(os.path.join(outdir, f"Audit_{g}.lean"), "w").write(src)
