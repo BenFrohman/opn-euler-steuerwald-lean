@@ -117,6 +117,9 @@ def cmd_audit_gen(outdir):
     os.makedirs(outdir, exist_ok=True)
     built, standalone = {}, []
     for f in tracked():
+        # lakefile.lean is Lake build configuration (Lake DSL), not a Lean module; it cannot be
+        # compiled with `lake env lean`. It is still covered by the header and forbidden-token scans.
+        if f == "lakefile.lean": continue
         olean = os.path.join(".lake", "build", "lib", "lean", f[:-5] + ".olean")
         if os.path.exists(olean): built.setdefault(module_of(f).split(".")[0], []).append(module_of(f))
         else: standalone.append(f)
