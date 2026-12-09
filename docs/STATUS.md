@@ -15,6 +15,16 @@ All in `Opn/Basic.lean`:
 `EulerForm n` is an **assumed hypothesis** of `steuerwald`. Euler's theorem itself (every odd perfect
 number has this form) is not part of the statement of `steuerwald`.
 
+Euler's theorem is proved separately, in `Opn/Euler.lean` (a classical result, not an open problem):
+
+- `Opn.euler_form_of_odd_perfect`: every odd perfect number `N` satisfies `Nonempty (EulerForm N)`.
+- `Opn.exists_prime_pow_four_dvd_of_odd_perfect`: some prime `q` has `q^4 ∣ N` (Steuerwald's corollary).
+
+The remaining `Opn/Steuerwald*.lean` modules wire `steuerwald` to `Opn.euler_form_of_odd_perfect`
+(`Opn.steuerwald_1937`, `Opn.exists_ordinary_exponent_ge_two_of_odd_perfect`,
+`Opn.steuerwald_three_in_qs_contradiction`) and hold small `σ(q²)` helper lemmas. All of them are
+kernel-checked with 0 sorry and are covered by `AxiomsCheck.lean`.
+
 The CI certificate (Lean CI, Kernel certificate and Lean header workflows) reports the build, the
 `#print axioms` output of every theorem and the sorry / admit / native_decide scan for each commit.
 There is no Truth Gate lock (`Semantics.lean` / `paper_claim`) in this repository yet.
