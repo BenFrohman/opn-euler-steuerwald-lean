@@ -1,42 +1,36 @@
-# Odd Perfect Numbers — Euler Form, Cyclotomic Divisibility, and Steuerwald (1937)
+# Odd Perfect Numbers: Euler Form, Steuerwald, and Cyclotomic Lemmas
 
-[![Lean CI](https://github.com/BenFrohman/opn-euler-steuerwald-lean/actions/workflows/lean-ci.yml/badge.svg)](https://github.com/BenFrohman/opn-euler-steuerwald-lean/actions/workflows/lean-ci.yml)
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![ORCID](https://img.shields.io/badge/ORCID-0009--0006--7068--3718-brightgreen.svg)](https://orcid.org/0009-0006-7068-3718)
+[![Lake manifest](https://github.com/BenFrohman/./actions/workflows/lake-manifest.yml/badge.svg?branch=main)](https://github.com/BenFrohman/./actions/workflows/lake-manifest.yml) [![Layout and headers](https://github.com/BenFrohman/./actions/workflows/layout.yml/badge.svg?branch=main)](https://github.com/BenFrohman/./actions/workflows/layout.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--7068--3718-brightgreen.svg)](https://orcid.org/0009-0006-7068-3718)
+
+Author: [Benjamin Stanley Frohman](https://orcid.org/0009-0006-7068-3718) (ORCID 0009-0006-7068-3718). Licensed under [Apache-2.0](LICENSE); see [NOTICE](NOTICE) and [CITATION.cff](CITATION.cff).
+
 
 Lean 4 + Mathlib formalization of classical necessary conditions on odd perfect numbers.
 
-**Author**: Benjamin Stanley Frohman  
-**ORCID**: [0009-0006-7068-3718](https://orcid.org/0009-0006-7068-3718)  
-**License**: Apache-2.0  
-**Copyright**: (c) 2026 Benjamin Stanley Frohman
+## Contents
+- `IsOddPerfect` and `EulerForm`
+- Cyclotomic divisibility lemma: primes dividing `eval q (cyclotomic r ℤ)` are `r` or `≡ 1 (mod r)`
+- Steuerwald 1937: no odd perfect number with all ordinary exponents exactly 2
 
 ## Status
-**Existence of an odd perfect number remains open.**  
-This repository formalizes only proven classical constraints (Euler form, cyclotomic divisibility, Steuerwald 1937).
+Existence of an odd perfect number remains open. These are necessary conditions only.
 
-The equal-exponent exclusion for all odd primes \(3 \le r \le 83\) is already machine-checked (standard axioms only) in the independent library [mathdiscoveries/odd-perfect-equal-exponents](https://github.com/mathdiscoveries/odd-perfect-equal-exponents).
+`Opn/Basic.lean` contains no `sorry`: `prime_dvd_cyclotomic` and `steuerwald` are proved from Mathlib.
+The Steuerwald proof is the elementary argument of F. Petrov (MathOverflow question 441971):
+`(p+1)/2 ∣ n` forces `3 ∣ n`, then `13 ∣ n`, and the chains through 7, 19, 127 / 13, 31, 331 /
+7, 13, 61 / 13, 61, 97 give three distinct primes `q ∣ n` with `3 ∣ q² + q + 1`, so `27 ∣ n`,
+contradicting `v₃(n) = 2`. The Lean CI workflow builds the library, prints the axioms of every
+theorem (`AxiomsCheck.lean` and the audit step) and rejects anything beyond
+`propext`, `Classical.choice`, `Quot.sound`.
 
-## What is formalized
-- `IsOddPerfect` and Euler form structure
-- Cyclotomic divisibility lemma: primes dividing `\Phi_r(q)` are `r` or `\equiv 1 \pmod{r}`
-- Steuerwald’s 1937 theorem: no odd perfect number in which every ordinary prime appears to exponent exactly 2
+No Truth Gate lock (`Semantics.lean` / `paper_claim`) exists in this repository yet.
 
-## Reproduce
-```bash
-# Requires elan
-lake exe cache get
-lake update
+The equal-exponent exclusion for `3 ≤ r ≤ 83` is already machine-verified in the independent library at mathdiscoveries.org / github.com/mathdiscoveries/odd-perfect-equal-exponents.
+
+## Build
+```
 lake build
 ```
 
-To inspect axioms (once remaining elementary steps are closed):
-```bash
-lake env lean --run -c 'import Opn.Basic
-#print axioms steuerwald
-#print axioms prime_dvd_cyclotomic'
-```
-
-## License
-Apache License 2.0. Copyright (c) 2026 Benjamin Stanley Frohman.
-See [LICENSE](LICENSE).
+## Axioms
+All theorems depend only on standard Lean axioms.
