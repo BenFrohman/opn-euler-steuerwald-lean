@@ -25,6 +25,15 @@ The remaining `Opn/Steuerwald*.lean` modules wire `steuerwald` to `Opn.euler_for
 `Opn.steuerwald_three_in_qs_contradiction`) and hold small `σ(q²)` helper lemmas. All of them are
 kernel-checked with 0 sorry and are covered by `AxiomsCheck.lean`.
 
+Exact hypotheses of `Opn.steuerwald_three_in_qs_contradiction` (as the kernel has them): `N = p ^ α * ∏ q ∈ qs, q ^ 2`,
+`σ 1 N = 2 * N`, `p` prime, `p % 4 = 1`, `α % 4 = 1` (`hα_mod`), `p ∉ qs`, every `q ∈ qs` prime and odd
+(`hqs_odd`), `3 ∈ qs`, and `(qs.erase 3).card ≤ 2` (`hcard`; the proof does not use it). The conclusion is `False`.
+The conditions `hα_mod` and `hqs_odd` are the Euler-form conditions of `SteuerwaldForm`; they are not optional.
+
+`Opn/Steuerwald3Adic.lean` states the mod-3 fact in its true form: `Opn.three_dvd_phi3 : q % 3 = 1 → 3 ∣ 1 + q + q ^ 2`.
+The hypothesis `q % 3 = 1` is required: for `q = 2` the sum is `7`, so the weaker statement "`¬ 3 ∣ q → 3 ∣ 1 + q + q ^ 2`"
+is false (`Opn.not_three_dvd_phi3_two`). `no_prime_pow_perfect` (no prime power `p ^ α` with `p ≥ 3` is perfect) is proved.
+
 The CI certificate (Lean CI, Kernel certificate and Lean header workflows) reports the build, the
 `#print axioms` output of every theorem and the sorry / admit / native_decide scan for each commit.
 There is no Truth Gate lock (`Semantics.lean` / `paper_claim`) in this repository yet.
