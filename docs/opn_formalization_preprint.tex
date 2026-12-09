@@ -46,8 +46,18 @@ contradicting that $3$ occurs to the exponent $2$. This is the elementary argume
 \item \texttt{prime\_dvd\_cyclotomic} and \texttt{steuerwald} are proved in \texttt{Opn/Basic.lean}
  with 0 \texttt{sorry}; the kernel certificate CI artifact lists their axioms
  (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
-\item Euler's theorem (existence of the Euler form for every odd perfect number) is not part of this
- statement.
+\item Euler's theorem (existence of the Euler form for every odd perfect number) is not part of the
+ statement of \texttt{steuerwald}, which assumes \texttt{EulerForm n}. It is proved separately in
+ \texttt{Opn/Euler.lean} as \texttt{Opn.euler\_form\_of\_odd\_perfect}: every odd perfect $N$ satisfies
+ \texttt{Nonempty (EulerForm N)}. This is a classical result, not a new one.
+\item \texttt{Opn.steuerwald\_three\_in\_qs\_contradiction} (in \texttt{Opn/SteuerwaldClose.lean}) assumes
+ $N=p^\alpha\prod_{q\in qs}q^2$, $\sigma(N)=2N$, $p$ prime with $p\equiv 1$ and $\alpha\equiv 1 \pmod 4$
+ (\texttt{hp\_mod}, \texttt{h$\alpha$\_mod}), $p\notin qs$, every $q\in qs$ prime and odd (\texttt{hqs\_odd}),
+ $3\in qs$, and $|qs\setminus\{3\}|\le 2$ (\texttt{hcard}, not used by the proof); it concludes \texttt{False}.
+ The congruence and oddness conditions are the Euler-form conditions and are part of the statement.
+\item The mod-3 fact used in the elementary chain is the true statement $q\equiv 1 \pmod 3 \Rightarrow 3\mid 1+q+q^2$
+ (\texttt{Opn.three\_dvd\_phi3}). The statement with only $3\nmid q$ is false ($q=2$ gives $7$) and is not used.
+ \texttt{no\_prime\_pow\_perfect}: no prime power $p^\alpha$ with $p\ge 3$ is perfect.
 \item No Truth Gate lock is attached to this draft yet.
 \end{itemize}
 
