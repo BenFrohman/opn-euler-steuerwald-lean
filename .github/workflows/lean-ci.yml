@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Benjamin Stanley Frohman. Licensed under Apache-2.0.
 # Unified Lean CI: layout + header gate, then a full `lake build` of every lean_lib, every
-# tracked .lean file compiled, and Lean.CollectAxioms over EVERY theorem. No skip lists,
-# no `|| true`, no continue-on-error. The artifact is the official CI certificate.
+# tracked .lean file compiled, and Lean.CollectAxioms over EVERY theorem. No skip lists
+# and no swallowed failures. The artifact is the official CI certificate.
 name: Lean CI (layout, headers, build, axioms)
 
 on:
@@ -52,6 +52,11 @@ jobs:
           libs=$(python3 scripts/lean_ci.py libs)
           echo "libs: $libs"
           lake build $libs 2>&1 | tee ci-out/build.log
+      - name: '#print axioms of the headline theorems (AxiomsCheck.lean)'
+        run: |
+          set -o pipefail
+          lake env lean AxiomsCheck.lean 2>&1 | tee ci-out/axioms-check-file.log
+          test "$(grep -c 'depends on axioms' ci-out/axioms-check-file.log)" -ge 2
       - name: Compile the repo's root-level checker files; list every .lean file outside the built libraries
         run: |
           set -o pipefail
