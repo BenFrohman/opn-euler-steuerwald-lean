@@ -61,6 +61,7 @@ theorem euler_form_of_odd_perfect {N : ℕ} (hperf : IsOddPerfect N) :
       refine Finset.prod_induction (fun r => σ 1 (r ^ N.factorization r)) Odd
         (fun a b => Odd.mul) odd_one ?_
       intro r hr
+      show Odd (σ 1 (r ^ N.factorization r))
       have h1 := hfac_par r hr
       have h2 := hcon r hr
       rw [Nat.odd_iff]
@@ -125,6 +126,7 @@ theorem euler_form_of_odd_perfect {N : ℕ} (hperf : IsOddPerfect N) :
     refine Finset.prod_induction (fun r => σ 1 (r ^ N.factorization r)) Odd
       (fun a b => Odd.mul) odd_one ?_
     intro r hr
+    show Odd (σ 1 (r ^ N.factorization r))
     have h1 := hfac_par r (Finset.mem_of_mem_erase hr)
     have h2 := hp_even r hr
     rw [Nat.odd_iff]
