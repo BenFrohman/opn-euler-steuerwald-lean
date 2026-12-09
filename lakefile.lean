@@ -3,7 +3,15 @@ Copyright (c) 2026 Benjamin Stanley Frohman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Benjamin Stanley Frohman
 -/
+
 import Lake
+
+/-!
+# lakefile
+
+Machine-checked Lean 4 module.
+-/
+
 open Lake DSL
 
 package «opn-euler-steuerwald-lean» where
@@ -14,5 +22,5 @@ require mathlib from git
 
 @[default_target]
 lean_lib «Opn» where
-  -- Sources live under Opn/, not a root Opn.lean
-  globs := #[.submodules `Opn]
+  -- Root module Opn.lean plus every submodule under Opn/
+  globs := #[.one `Opn, .submodules `Opn]

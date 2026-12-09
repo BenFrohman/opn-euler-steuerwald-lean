@@ -1,9 +1,38 @@
-## Claim
+# Status
 
-Machine-checked formalization in Lean 4 + Mathlib of **Steuerwald’s theorem (1937)** (`steuerwald_1937`) and its immediate **fourth-power corollary** (`exists_ordinary_exponent_ge_two_of_odd_perfect`): any odd perfect number in Euler form $N = p^\alpha \prod q_i^{2\beta_i}$ must satisfy $\beta_i \ge 2$ (i.e., $q_i^4 \mid N$) for at least one ordinary prime $q_i$. **Existence of an odd perfect number remains open.**
+**Claim:** Machine-checked Lean 4 + Mathlib proofs of the cyclotomic divisibility lemma and of
+Steuerwald's theorem (1937) for numbers in Euler form. Existence of an odd perfect number remains open.
 
-## Verified Theorems (`Opn/Basic.lean`)
+## What this repository formalizes (kernel-checked, 0 sorry, standard axioms only)
 
-- `steuerwald_1937`: No odd perfect number has the form $N = p^\alpha \prod q_i^2$.
-- `exists_ordinary_exponent_ge_two_of_odd_perfect`: Every odd perfect number in EulerForm has at least one ordinary prime $q_i$ with $\beta_i \ge 2$.
-- `#print axioms` reports only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero sorrys.
+All in `Opn/Basic.lean`:
+
+- `prime_dvd_cyclotomic`: a prime `ℓ` dividing `Φ_r(q)` (`r`, `q` prime) is `r` or `≡ 1 (mod r)`.
+- `steuerwald`: if `n` is an odd perfect number and `EulerForm n` is given
+  (`n = p^α m²`, `p` prime, `p ≡ α ≡ 1 mod 4`, `gcd(p, m) = 1`), then it is not the case that every
+  prime factor `q` of `m` has `n.factorization q = 2`.
+
+`EulerForm n` is an **assumed hypothesis** of `steuerwald`. Euler's theorem itself (every odd perfect
+number has this form) is not part of the statement of `steuerwald`.
+
+Euler's theorem is proved separately, in `Opn/Euler.lean` (a classical result, not an open problem):
+
+- `Opn.euler_form_of_odd_perfect`: every odd perfect number `N` satisfies `Nonempty (EulerForm N)`.
+- `Opn.exists_prime_pow_four_dvd_of_odd_perfect`: some prime `q` has `q^4 ∣ N` (Steuerwald's corollary).
+
+The remaining `Opn/Steuerwald*.lean` modules wire `steuerwald` to `Opn.euler_form_of_odd_perfect`
+(`Opn.steuerwald_1937`, `Opn.exists_ordinary_exponent_ge_two_of_odd_perfect`,
+`Opn.steuerwald_three_in_qs_contradiction`) and hold small `σ(q²)` helper lemmas. All of them are
+kernel-checked with 0 sorry and are covered by `AxiomsCheck.lean`.
+
+The CI certificate (Lean CI, Kernel certificate and Lean header workflows) reports the build, the
+`#print axioms` output of every theorem and the sorry / admit / native_decide scan for each commit.
+There is no Truth Gate lock (`Semantics.lean` / `paper_claim`) in this repository yet.
+
+## Related published context (not formalized here)
+
+- Ochem and Rao (2012): an odd perfect number exceeds `10^1500`.
+- Equal-exponent exclusions are tracked in the independent library at
+  github.com/mathdiscoveries/odd-perfect-equal-exponents (see the README).
+
+No new quantitative bounds are claimed by this repository.

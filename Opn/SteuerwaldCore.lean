@@ -7,6 +7,12 @@ Authors: Benjamin Stanley Frohman
 import Mathlib
 import Opn.Basic
 
+/-!
+# Opn.SteuerwaldCore
+
+Machine-checked Lean 4 module.
+-/
+
 open ArithmeticFunction
 open scoped ArithmeticFunction.sigma
 

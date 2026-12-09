@@ -6,6 +6,12 @@ Authors: Benjamin Stanley Frohman
 
 import Mathlib
 
+/-!
+# Opn.SteuerwaldFinal
+
+Machine-checked Lean 4 module.
+-/
+
 open ArithmeticFunction
 open scoped ArithmeticFunction.sigma
 

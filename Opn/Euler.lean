@@ -8,6 +8,12 @@ import Mathlib
 import Opn.Basic
 import Opn.SteuerwaldWiring
 
+/-!
+# Opn.Euler
+
+Machine-checked Lean 4 module.
+-/
+
 open ArithmeticFunction
 open scoped ArithmeticFunction.sigma
 
