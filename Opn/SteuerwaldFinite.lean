@@ -1,34 +1,33 @@
-import Mathlib.NumberTheory.ArithmeticFunction
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
+/-
+Copyright (c) 2026 Benjamin Stanley Frohman. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Benjamin Stanley Frohman
+-/
 
-open scoped ArithmeticFunction
+import Mathlib
+import Opn.Basic
+
+open ArithmeticFunction
+open scoped ArithmeticFunction.sigma
 
 /-- Exact values of `σ 1 (q^2)` for small odd primes used in the Steuerwald chain. -/
 lemma sigma_sq_3 : σ 1 (3 ^ 2) = 13 := by
-  rw [ArithmeticFunction.sigma_one_apply_prime_pow (by norm_num : Nat.Prime 3)]
-  norm_num [Finset.sum_range_succ]
+  rw [Opn.sigma_prime_sq (by norm_num : Nat.Prime 3)] <;> norm_num
 
 lemma sigma_sq_5 : σ 1 (5 ^ 2) = 31 := by
-  rw [ArithmeticFunction.sigma_one_apply_prime_pow (by norm_num : Nat.Prime 5)]
-  norm_num [Finset.sum_range_succ]
+  rw [Opn.sigma_prime_sq (by norm_num : Nat.Prime 5)] <;> norm_num
 
 lemma sigma_sq_7 : σ 1 (7 ^ 2) = 3 * 19 := by
-  rw [ArithmeticFunction.sigma_one_apply_prime_pow (by norm_num : Nat.Prime 7)]
-  norm_num [Finset.sum_range_succ]
+  rw [Opn.sigma_prime_sq (by norm_num : Nat.Prime 7)] <;> norm_num
 
 lemma sigma_sq_13 : σ 1 (13 ^ 2) = 3 * 61 := by
-  rw [ArithmeticFunction.sigma_one_apply_prime_pow (by norm_num : Nat.Prime 13)]
-  norm_num [Finset.sum_range_succ]
+  rw [Opn.sigma_prime_sq (by norm_num : Nat.Prime 13)] <;> norm_num
 
 lemma sigma_sq_31 : σ 1 (31 ^ 2) = 3 * 331 := by
-  rw [ArithmeticFunction.sigma_one_apply_prime_pow (by norm_num : Nat.Prime 31)]
-  norm_num [Finset.sum_range_succ]
+  rw [Opn.sigma_prime_sq (by norm_num : Nat.Prime 31)] <;> norm_num
 
 lemma sigma_sq_61 : σ 1 (61 ^ 2) = 3 * 13 * 97 := by
-  rw [ArithmeticFunction.sigma_one_apply_prime_pow (by norm_num : Nat.Prime 61)]
-  norm_num [Finset.sum_range_succ]
+  rw [Opn.sigma_prime_sq (by norm_num : Nat.Prime 61)] <;> norm_num
 
 /-- Generic odd prime divisor propagation:
     if `r` is an odd prime dividing `σ 1 N` and `σ 1 N = 2 * N`, then `r ∣ N`. -/
