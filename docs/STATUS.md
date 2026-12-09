@@ -1,17 +1,28 @@
 # Status
 
-**Claim:** Machine-checked formalization of Steuerwald’s theorem (1937) and the associated cyclotomic lemma; existence of an odd perfect number remains open.
+**Claim:** Machine-checked Lean 4 + Mathlib proofs of the cyclotomic divisibility lemma and of
+Steuerwald's theorem (1937) for numbers in Euler form. Existence of an odd perfect number remains open.
 
-## External related results (November 2026)
+## What this repository formalizes (kernel-checked, 0 sorry, standard axioms only)
 
-These results are not formalized in this repository. They are cited for context.
+All in `Opn/Basic.lean`:
 
-- **Schorvitz (2026)**: If every ordinary prime factor of an odd perfect number has exponent 2 or 4, then the smallest prime factor is at most \(e^{59} \approx 4.2 \times 10^{25}\). This improves the prior bound of \(10^{1000}\) for this restricted family. Uniqueness: fixing the Euler prime power determines at most one such number. Unrefereed note; paper and verifier at https://schorvitz.com/opn-e59.zip and https://www.alphaxiv.org/abs/2611.odd-perfect-numbers-valuation-sieve.
+- `prime_dvd_cyclotomic`: a prime `ℓ` dividing `Φ_r(q)` (`r`, `q` prime) is `r` or `≡ 1 (mod r)`.
+- `steuerwald`: if `n` is an odd perfect number and `EulerForm n` is given
+  (`n = p^α m²`, `p` prime, `p ≡ α ≡ 1 mod 4`, `gcd(p, m) = 1`), then it is not the case that every
+  prime factor `q` of `m` has `n.factorization q = 2`.
 
-- **Ochem lower bounds**: Published bound \(N > 10^{1500}\) (Ochem–Rao 2012). Computational extensions report \(N > 10^{2200}\) on Ochem’s project page (https://www.lirmm.fr/~ochem/opn/). The growth of the absolute lower bound remains limited by unfactored composite roadblocks arising from factor chains on \(\sigma(q^a)\).
+`EulerForm n` is an **assumed hypothesis** of `steuerwald`. Euler's theorem itself (every odd perfect
+number has this form) is not part of the statement of `steuerwald`.
 
-- **Equal-exponent cases (mathdiscoveries.org)**: Exclusion of equal ordinary exponents through \(r \le 167\) (Lean-verified through \(r = 83\), certificates thereafter).
+The CI certificate (Lean CI, Kernel certificate and Lean header workflows) reports the build, the
+`#print axioms` output of every theorem and the sorry / admit / native_decide scan for each commit.
+There is no Truth Gate lock (`Semantics.lean` / `paper_claim`) in this repository yet.
 
-## What this repository formalizes
+## Related published context (not formalized here)
 
-Only the classical Steuerwald theorem (all ordinary exponents exactly 2 is impossible) and the supporting cyclotomic divisibility lemma. No new quantitative bounds are claimed.
+- Ochem and Rao (2012): an odd perfect number exceeds `10^1500`.
+- Equal-exponent exclusions are tracked in the independent library at
+  github.com/mathdiscoveries/odd-perfect-equal-exponents (see the README).
+
+No new quantitative bounds are claimed by this repository.

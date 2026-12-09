@@ -1,49 +1,57 @@
+% Copyright (c) 2026 Benjamin Stanley Frohman. Licensed under CC BY 4.0 (text) and Apache-2.0 (Lean code).
 \documentclass[11pt,a4paper]{article}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{hyperref}
-\usepackage{listings}
 \usepackage{geometry}
 \geometry{margin=1in}
 
-\title{Machine-Checked Formalization of Steuerwald's Theorem\\and Related Classical Constraints on Odd Perfect Numbers}
-\author{Benjamin Stanley Frohman\\{\small ORCID: 0009-0006-7068-3718}}
-\date{November 27, 2026}
+\title{Machine-Checked Formalization of Steuerwald's Theorem\\and the Cyclotomic Divisibility Lemma}
+\author{Benjamin Stanley Frohman\\{\small Independent Researcher, Texas, United States}\\
+{\small ORCID: 0009-0006-7068-3718}}
+\date{}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We present a Lean 4 + Mathlib formalization of Steuerwald's theorem (1937): there is no odd perfect number in which every ordinary prime appears to exponent exactly 2. The formalization includes the supporting cyclotomic divisibility lemma and a complete, sorry-free proof of the $\omega(N)=2$ base case. Existence of an odd perfect number remains open. External November 2026 results (Schorvitz's $e^{59}$ bound and Ochem's absolute lower bounds) are cited for context.
+We present a Lean~4 + Mathlib formalization of Steuerwald's theorem (1937): an odd perfect number
+in Euler form cannot have every ordinary prime appear to exponent exactly~2. The formalization
+includes the cyclotomic divisibility lemma. Euler's form is an assumed hypothesis of the formal
+statement. Existence of an odd perfect number remains open.
 \end{abstract}
 
-\section{Introduction}
-An odd perfect number $N$ (if one exists) must satisfy Euler's form
-\[
-N = p^{\alpha} m^2,
-\]
-where $p$ is prime, $p \equiv \alpha \equiv 1 \pmod{4}$, and $p \nmid m$. The primes dividing $m$ are called ordinary primes.
+\section{Statement}
+An odd perfect number $n$ (if one exists) satisfies Euler's form
+$n = p^{\alpha} m^2$ with $p$ prime, $p \equiv \alpha \equiv 1 \pmod 4$ and $\gcd(p,m)=1$.
+The primes dividing $m$ are the ordinary primes. In the formalization, \texttt{EulerForm n} packages
+these data and is a hypothesis of the theorem:
 
-Steuerwald (1937) proved that it is impossible for every ordinary prime to appear to exponent exactly 2. The argument is direct for any number of ordinary primes: the factors $\Phi_3(q_i)$ each contribute a factor of 3 to $\sigma(N)$ while the special prime power contributes none, contradicting the 3-adic valuation.
+\begin{quote}
+\texttt{steuerwald}: if \texttt{IsOddPerfect n}, \texttt{EulerForm n} and every prime $q \mid m$ has
+exponent exactly $2$ in $n$, then \texttt{False}.
+\end{quote}
 
-\section{Formalized Results}
+\section{Proof outline (as formalized)}
+Write $u=(p+1)/2$. Since $\alpha$ is odd, $(p+1)\mid\sigma(p^\alpha)\mid 2n$, so $u\mid n$.
+For an ordinary prime $q$ with all exponents $2$, $q^2\parallel n$ and $\sigma(q^2)=q^2+q+1$
+divides $2n$, hence divides $n$ (it is odd). A prime divisor of $q^2+q+1$ is $3$ or $\equiv 1 \pmod 3$,
+which gives $3\mid n$, then $13=\sigma(3^2)\mid n$. The finite chains
+$7\to19\to127$ (for $p=13$), $13,31\to331$ (for $p=61$), $7,13,61$ (for $p=97$), and $13,61,97$
+(otherwise) produce three distinct ordinary primes $q$ with $3\mid q^2+q+1$, so $27\mid n$,
+contradicting that $3$ occurs to the exponent $2$. This is the elementary argument of F.~Petrov
+(MathOverflow question 441971).
+
+\section{Formalization status}
 \begin{itemize}
-\item Definition of \texttt{IsOddPerfect} and the \texttt{EulerForm} structure.
-\item Complete, sorry-free proof that there is no odd perfect number of the form $p^2 q$ with distinct odd primes $p,q$ (separate repository \texttt{opn-omega2-base-case-lean}).
-\item Skeleton of the general Steuerwald theorem and the cyclotomic divisibility lemma.
+\item \texttt{prime\_dvd\_cyclotomic} and \texttt{steuerwald} are proved in \texttt{Opn/Basic.lean}
+ with 0 \texttt{sorry}; the kernel certificate CI artifact lists their axioms
+ (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+\item Euler's theorem (existence of the Euler form for every odd perfect number) is not part of this
+ statement.
+\item No Truth Gate lock is attached to this draft yet.
 \end{itemize}
 
-The formalization uses only standard axioms once the remaining elementary steps are discharged.
-
-\section{External Results (November 2026)}
-These results are cited for context and are not formalized in this work.
-
-\subsection{Schorvitz (2026)}
-If every ordinary prime factor has exponent 2 or 4, then the smallest prime factor of $N$ is at most $e^{59} \approx 4.2 \times 10^{25}$. Fixing the Euler prime power determines at most one such number. (Unrefereed; see \url{https://schorvitz.com/opn-e59.zip}.)
-
-\subsection{Ochem lower bounds}
-Published: $N > 10^{1500}$ (Ochem--Rao 2012). Computational extensions report $N > 10^{2200}$ (Ochem project page).
-
-\section{Conclusion}
-The formalization provides a reusable, machine-checked foundation for classical constraints on odd perfect numbers. Further work can build on it (equal-exponent cases, factor chains, low-exponent sieves). Existence remains open.
+\section{Context}
+Ochem and Rao (2012) showed that an odd perfect number exceeds $10^{1500}$. Existence remains open.
 
 \end{document}
