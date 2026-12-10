@@ -39,7 +39,7 @@ odd perfect number is proved here (Ochem and Rao, 2012, `> 10^1500`, is cited on
 
 `Opn/Semantics.lean` restates each of the five theorems above in Mathlib vocabulary only (`paper_claim_<id>`),
 proves `formal_claim_<id> ↔ paper_claim_<id>`, and pins the paper's sha256 and verbatim quotes in
-`truth-gate.lock.json`. See [TRUTH_GATE.md](TRUTH_GATE.md). **Every transcription is PENDING AUTHOR APPROVAL.**
+`truth-gate.lock.json`. See [TRUTH_GATE.md](TRUTH_GATE.md). **All five transcriptions are APPROVED** by Benjamin Stanley Frohman ("Ok approved then. Thanks.", 2026-12-09 23:30 CT; "100% agree", 2026-12-09 23:31 CT).
 The `Paper PDF` workflow builds `docs/opn_formalization_preprint.tex` with Tectonic (pinned to the lock).
 
 ## CI

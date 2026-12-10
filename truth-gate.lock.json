@@ -5,9 +5,16 @@
   "semantics": "Opn/Semantics.lean",
   "generatedAtCommit": "b7ee23b6f57a2d0a6d23527b745912bc012b7b3f",
   "approval": {
-    "status": "PENDING AUTHOR APPROVAL",
+    "status": "APPROVED",
     "approver": "Benjamin Stanley Frohman (ORCID 0009-0006-7068-3718)",
-    "note": "Every paper_claim transcription awaits the author's sign-off (TRUTH_GATE.md). The kernel certifies only that the Lean development inhabits the locked, independently transcribed statements."
+    "approvedBy": "Benjamin Stanley Frohman",
+    "approvedAt": "2026-12-09 23:30 CT",
+    "quotes": [
+      "Ok approved then. Thanks. (2026-12-09 23:30 CT; threaded reply to the request for his sign-off on the 5 transcriptions)",
+      "100% agree (2026-12-09 23:31 CT; threaded reply to the message ending 'To publish it, I still need your typed sign-off on its 5 transcriptions.')"
+    ],
+    "scope": "All 5 lock entries (cyclotomic, euler, steuerwald, steuerwald1937, fourth): the paper_claim transcriptions in Opn/Semantics.lean",
+    "note": "Approved by Benjamin Stanley Frohman in his own typed words on 2026-12-09: \"Ok approved then. Thanks.\" at 23:30 CT and \"100% agree\" at 23:31 CT, each a threaded reply to a request for his sign-off on these 5 transcriptions. The approval covers the transcriptions only: the kernel certifies that the Lean development inhabits the locked, independently transcribed statements; it cannot check that a transcription says what the author meant. No statement, quote, paper_claim or hash changed when this approval was recorded. The existence of an odd perfect number remains open."
   },
   "standard_axioms": [
     "propext",
@@ -26,7 +33,7 @@
   "entries": [
     {
       "id": "cyclotomic",
-      "approval": "PENDING AUTHOR APPROVAL",
+      "approval": "APPROVED",
       "leanTheorem": "prime_dvd_cyclotomic",
       "publicTheorem": "Opn.Semantics.prime_dvd_cyclotomic_locked",
       "paperLabel": "thm:cyclotomic",
@@ -41,7 +48,7 @@
     },
     {
       "id": "euler",
-      "approval": "PENDING AUTHOR APPROVAL",
+      "approval": "APPROVED",
       "leanTheorem": "Opn.euler_form_of_odd_perfect",
       "publicTheorem": "Opn.Semantics.euler_form_of_odd_perfect_locked",
       "paperLabel": "thm:euler",
@@ -57,7 +64,7 @@
     },
     {
       "id": "steuerwald",
-      "approval": "PENDING AUTHOR APPROVAL",
+      "approval": "APPROVED",
       "leanTheorem": "steuerwald",
       "publicTheorem": "Opn.Semantics.steuerwald_locked",
       "paperLabel": "thm:steuerwald",
@@ -73,7 +80,7 @@
     },
     {
       "id": "steuerwald1937",
-      "approval": "PENDING AUTHOR APPROVAL",
+      "approval": "APPROVED",
       "leanTheorem": "Opn.steuerwald_1937",
       "publicTheorem": "Opn.Semantics.steuerwald_1937_locked",
       "paperLabel": "thm:steuerwald1937",
@@ -88,7 +95,7 @@
     },
     {
       "id": "fourth",
-      "approval": "PENDING AUTHOR APPROVAL",
+      "approval": "APPROVED",
       "leanTheorem": "Opn.exists_prime_pow_four_dvd_of_odd_perfect",
       "publicTheorem": "Opn.Semantics.exists_prime_pow_four_dvd_of_odd_perfect_locked",
       "paperLabel": "cor:fourth",
