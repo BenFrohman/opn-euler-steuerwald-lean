@@ -3,7 +3,7 @@
   "repo": "BenFrohman/opn-euler-steuerwald-lean",
   "toolchain": "leanprover/lean4:v4.30.0",
   "semantics": "Opn/Semantics.lean",
-  "generatedAtCommit": "b7ee23b6f57a2d0a6d23527b745912bc012b7b3f",
+  "generatedAtCommit": "d05026313f2ec36e5e6e3c704bdac76d16680a8c",
   "approval": {
     "status": "APPROVED",
     "approver": "Benjamin Stanley Frohman (ORCID 0009-0006-7068-3718)",
@@ -23,13 +23,13 @@
   ],
   "paper": {
     "path": "docs/opn_formalization_preprint.tex",
-    "sha256": "323034c38e73da55c4fb70a070ab86f2857e82297bf535a185d1e23183d4e1e1"
+    "sha256": "7f578ce6b6da81b289c5a98e860084b14707d3e32ce2c87c16d0cea14962d7bc"
   },
   "open": {
     "ExistenceOfOddPerfectNumber": "OPEN. Not proved, not refuted, not assumed anywhere. No theorem here says an odd perfect number exists or does not exist.",
     "note": "Ochem-Rao (2012, an odd perfect number exceeds 10^1500) is cited in the paper and is not formalized."
   },
-  "transcriptionRegionSha256": "144e508d3197d5bb0177823a159ade700fc38d7aa2ddc1d023e5ea2d1449b900",
+  "transcriptionRegionSha256": "e485b259e18dfcfa8e3497fa812af9a4ee645e8008c4537054530e27f643ddfd",
   "entries": [
     {
       "id": "cyclotomic",
