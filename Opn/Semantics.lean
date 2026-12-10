@@ -46,7 +46,7 @@ namespace Opn.Semantics
 /-- Theorem `thm:cyclotomic`: for primes `r`, `q`, `ℓ`, if `ℓ` divides `1 + q + ⋯ + q ^ (r - 1)`
 (the value `Φ_r(q)`, written out), then `ℓ = r` or `ℓ ≡ 1 (mod r)`.
 @paper: docs/opn_formalization_preprint.tex
-@sha256: 323034c38e73da55c4fb70a070ab86f2857e82297bf535a185d1e23183d4e1e1
+@sha256: 7f578ce6b6da81b289c5a98e860084b14707d3e32ce2c87c16d0cea14962d7bc
 @quote: "Let $r$, $q$ and $\ell$ be primes such that $\ell$ divides $\Phi_r(q)=1+q+\dots+q^{r-1}$. Then $\ell=r$ or $\ell\equiv1\pmod r$." -/
 def paper_claim_cyclotomic : Prop :=
   ∀ r q ℓ : ℕ, r.Prime → q.Prime → ℓ.Prime →
@@ -55,7 +55,7 @@ def paper_claim_cyclotomic : Prop :=
 /-- Theorem `thm:euler`: every odd perfect number (`n` odd, positive, the sum of its divisors equal
 to `2 n`) is `p ^ α * m ^ 2` with `p` prime, `p ≡ α ≡ 1 (mod 4)` and `gcd p m = 1`.
 @paper: docs/opn_formalization_preprint.tex
-@sha256: 323034c38e73da55c4fb70a070ab86f2857e82297bf535a185d1e23183d4e1e1
+@sha256: 7f578ce6b6da81b289c5a98e860084b14707d3e32ce2c87c16d0cea14962d7bc
 @quote: "A positive integer $n$ is \emph{perfect} if $\sigma(n)=2n$, where $\sigma(n)$ is the sum of the"
 @quote: "Let $n$ be an odd perfect number. Then $n=p^{\alpha}m^{2}$ with $p$ prime, $p\equiv\alpha\equiv1\pmod 4$ and $\gcd(p,m)=1$." -/
 def paper_claim_euler : Prop :=
@@ -65,7 +65,7 @@ def paper_claim_euler : Prop :=
 /-- Theorem `thm:steuerwald`: for an odd perfect number `n = p ^ α * m ^ 2` in Euler form, it is not
 the case that every prime `q ∣ m` divides `n` to the exact power `2`.
 @paper: docs/opn_formalization_preprint.tex
-@sha256: 323034c38e73da55c4fb70a070ab86f2857e82297bf535a185d1e23183d4e1e1
+@sha256: 7f578ce6b6da81b289c5a98e860084b14707d3e32ce2c87c16d0cea14962d7bc
 @quote: "An odd perfect number $n$ is \emph{in Euler form} if $n=p^{\alpha}m^{2}$ with $p$ prime,"
 @quote: "Let $n=p^{\alpha}m^{2}$ be an odd perfect number in Euler form, that is, $p$ is prime, $p\equiv\alpha\equiv1\pmod 4$ and $\gcd(p,m)=1$. Then it is not the case that every prime $q\mid m$ divides $n$ to the exact power $2$." -/
 def paper_claim_steuerwald : Prop :=
@@ -77,7 +77,7 @@ def paper_claim_steuerwald : Prop :=
 `p` prime, `p ≡ α ≡ 1 (mod 4)` and `q₁, …, q_k` distinct odd primes different from `p` (the finite
 set `Q` of the `q_i`).
 @paper: docs/opn_formalization_preprint.tex
-@sha256: 323034c38e73da55c4fb70a070ab86f2857e82297bf535a185d1e23183d4e1e1
+@sha256: 7f578ce6b6da81b289c5a98e860084b14707d3e32ce2c87c16d0cea14962d7bc
 @quote: "No odd perfect number has the form $p^{\alpha}q_1^{2}\cdots q_k^{2}$ with $p$ prime, $p\equiv\alpha\equiv1\pmod 4$ and $q_1,\dots,q_k$ distinct odd primes different from $p$." -/
 def paper_claim_steuerwald1937 : Prop :=
   ∀ (n p α : ℕ) (Q : Finset ℕ), Odd n → 0 < n → ∑ d ∈ n.divisors, d = 2 * n →
@@ -86,7 +86,7 @@ def paper_claim_steuerwald1937 : Prop :=
 
 /-- Corollary `cor:fourth`: every odd perfect number is divisible by `q ^ 4` for some odd prime `q`.
 @paper: docs/opn_formalization_preprint.tex
-@sha256: 323034c38e73da55c4fb70a070ab86f2857e82297bf535a185d1e23183d4e1e1
+@sha256: 7f578ce6b6da81b289c5a98e860084b14707d3e32ce2c87c16d0cea14962d7bc
 @quote: "Every odd perfect number is divisible by $q^{4}$ for some odd prime $q$." -/
 def paper_claim_fourth : Prop :=
   ∀ n : ℕ, Odd n → 0 < n → ∑ d ∈ n.divisors, d = 2 * n →
