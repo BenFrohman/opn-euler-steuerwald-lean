@@ -3,7 +3,7 @@
   "repo": "BenFrohman/opn-euler-steuerwald-lean",
   "toolchain": "leanprover/lean4:v4.30.0",
   "semantics": "Opn/Semantics.lean",
-  "generatedAtCommit": "d1d5dd657f4362ff17038521963ea6c1fb570aac",
+  "generatedAtCommit": "b7ee23b6f57a2d0a6d23527b745912bc012b7b3f",
   "approval": {
     "status": "PENDING AUTHOR APPROVAL",
     "approver": "Benjamin Stanley Frohman (ORCID 0009-0006-7068-3718)",
@@ -16,13 +16,13 @@
   ],
   "paper": {
     "path": "docs/opn_formalization_preprint.tex",
-    "sha256": "bf9b34b856ed9ffd053ef4e4df30fbc3c78001aca207afad2ba524d91ff1819c"
+    "sha256": "323034c38e73da55c4fb70a070ab86f2857e82297bf535a185d1e23183d4e1e1"
   },
   "open": {
     "ExistenceOfOddPerfectNumber": "OPEN. Not proved, not refuted, not assumed anywhere. No theorem here says an odd perfect number exists or does not exist.",
     "note": "Ochem-Rao (2012, an odd perfect number exceeds 10^1500) is cited in the paper and is not formalized."
   },
-  "transcriptionRegionSha256": "38adbefabaf91f9563df23db11304dcf1baced01fd8ec9a9dd72337e9406e2fb",
+  "transcriptionRegionSha256": "144e508d3197d5bb0177823a159ade700fc38d7aa2ddc1d023e5ea2d1449b900",
   "entries": [
     {
       "id": "cyclotomic",
@@ -36,7 +36,7 @@
       ],
       "paperClaimSha256": "5dbdd863f438119b26d246a35dc04bcecec5af3b721bc2c3eb1d42ba652e646f",
       "formalClaimSha256": "2ce487b1f8560c5981f511b45916716264fb281fdc8679b924afb3d434320e29",
-      "correspondenceSha256": "53f7164630112a21924eb85fb327a41ddae07f05b708299a004d893777233624",
+      "correspondenceSha256": "30c4acca4fb7acff5fa1380198e07ed3f948d2f4d2bfcf600b83f805e435b431",
       "publicTheoremSha256": "d42dec090cd2deef552d257d39d4d0cc6def63957b6a9626e60195dbd125abca"
     },
     {
@@ -51,7 +51,7 @@
         "Let $n$ be an odd perfect number. Then $n=p^{\\alpha}m^{2}$ with $p$ prime, $p\\equiv\\alpha\\equiv1\\pmod 4$ and $\\gcd(p,m)=1$."
       ],
       "paperClaimSha256": "02b7e7ac6917e34d7d40065ec253809a07b939a451858ebdff15cb7de774fb26",
-      "formalClaimSha256": "1847b332149002abb9e3d2ac92cb8d479c70a05d495cbf3db58b8b40ca1548fc",
+      "formalClaimSha256": "70e879e90700ac18802058794167d0af6add6a7ec37f1063324b2f73a29f4426",
       "correspondenceSha256": "87c416e6bed3a1187c5a7afde0c5593e522180124ce3def1072ec3188716e0b6",
       "publicTheoremSha256": "b7e0306755ae03d70844fd284e6dd70ee9c6a691021ab2772c3a2aa7f4aeed3a"
     },
@@ -67,7 +67,7 @@
         "Let $n=p^{\\alpha}m^{2}$ be an odd perfect number in Euler form, that is, $p$ is prime, $p\\equiv\\alpha\\equiv1\\pmod 4$ and $\\gcd(p,m)=1$. Then it is not the case that every prime $q\\mid m$ divides $n$ to the exact power $2$."
       ],
       "paperClaimSha256": "d237cbdbdd4c5d28c0ca6892d53e3689f887efbc625f4c65ce55f2408a0876f6",
-      "formalClaimSha256": "11860e9b2df90c894d25e1e57a1b6d9f9c75bd67d738e02bee7e5b5fb8461466",
+      "formalClaimSha256": "456c11920f75d8b655397967ebcc92cb57bc1ebff552c7f208248cf0df67d3af",
       "correspondenceSha256": "e24d4aa738c33562208de55c4786d555faf555cdace0fce43c83c125fcdcbf9f",
       "publicTheoremSha256": "cbc72513f86ef91057e5c5e047dee0d7cafd172553093c85ba8d503b6e4c39e7"
     },
@@ -82,7 +82,7 @@
         "No odd perfect number has the form $p^{\\alpha}q_1^{2}\\cdots q_k^{2}$ with $p$ prime, $p\\equiv\\alpha\\equiv1\\pmod 4$ and $q_1,\\dots,q_k$ distinct odd primes different from $p$."
       ],
       "paperClaimSha256": "fbacd809a846d0d7404634e85ab533f376f3de4d97ff738c9e8acaec75419ea8",
-      "formalClaimSha256": "65fc81a501b0bbfaadc15a087a8def574263e869f0beed45c8beacc0f29a0898",
+      "formalClaimSha256": "8f1c50d7d5e2fc2b4c3264be101280e17e14e7860b7d0d005d52cb96edef475f",
       "correspondenceSha256": "1eb49759ec77af2e21e7990d695c87127be385bb7148247610d7dc9d7311d6e2",
       "publicTheoremSha256": "bee73fe8e51cd907d2daaea339ee20cde20b5a2118f5e3d60383a8973b14e231"
     },
@@ -97,7 +97,7 @@
         "Every odd perfect number is divisible by $q^{4}$ for some odd prime $q$."
       ],
       "paperClaimSha256": "5f4821fdcd6be93c5db794830b3960633a7ac07350de0c46d0654f3f4766844d",
-      "formalClaimSha256": "f488191add3febb14aadd00ef70e27ce1fa659d97db5b790d6cc7d4401b4197b",
+      "formalClaimSha256": "330a0a75706ef7faf30d5c0df38f83c3d03666b9f4912e8ffcf8090051a7b63a",
       "correspondenceSha256": "69e56c604d28c7789c329869f1a26f46caa9c8256493f0744ee39e0ffbda8bb4",
       "publicTheoremSha256": "c5e0f342486643daf24ac83fe11ba995748992f8f323905b3d65c5ea950388ed"
     }

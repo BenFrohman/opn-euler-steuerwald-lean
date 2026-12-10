@@ -46,7 +46,7 @@ namespace Opn.Semantics
 /-- Theorem `thm:cyclotomic`: for primes `r`, `q`, `ℓ`, if `ℓ` divides `1 + q + ⋯ + q ^ (r - 1)`
 (the value `Φ_r(q)`, written out), then `ℓ = r` or `ℓ ≡ 1 (mod r)`.
 @paper: docs/opn_formalization_preprint.tex
-@sha256: bf9b34b856ed9ffd053ef4e4df30fbc3c78001aca207afad2ba524d91ff1819c
+@sha256: 323034c38e73da55c4fb70a070ab86f2857e82297bf535a185d1e23183d4e1e1
 @quote: "Let $r$, $q$ and $\ell$ be primes such that $\ell$ divides $\Phi_r(q)=1+q+\dots+q^{r-1}$. Then $\ell=r$ or $\ell\equiv1\pmod r$." -/
 def paper_claim_cyclotomic : Prop :=
   ∀ r q ℓ : ℕ, r.Prime → q.Prime → ℓ.Prime →
@@ -55,7 +55,7 @@ def paper_claim_cyclotomic : Prop :=
 /-- Theorem `thm:euler`: every odd perfect number (`n` odd, positive, the sum of its divisors equal
 to `2 n`) is `p ^ α * m ^ 2` with `p` prime, `p ≡ α ≡ 1 (mod 4)` and `gcd p m = 1`.
 @paper: docs/opn_formalization_preprint.tex
-@sha256: bf9b34b856ed9ffd053ef4e4df30fbc3c78001aca207afad2ba524d91ff1819c
+@sha256: 323034c38e73da55c4fb70a070ab86f2857e82297bf535a185d1e23183d4e1e1
 @quote: "A positive integer $n$ is \emph{perfect} if $\sigma(n)=2n$, where $\sigma(n)$ is the sum of the"
 @quote: "Let $n$ be an odd perfect number. Then $n=p^{\alpha}m^{2}$ with $p$ prime, $p\equiv\alpha\equiv1\pmod 4$ and $\gcd(p,m)=1$." -/
 def paper_claim_euler : Prop :=
@@ -65,7 +65,7 @@ def paper_claim_euler : Prop :=
 /-- Theorem `thm:steuerwald`: for an odd perfect number `n = p ^ α * m ^ 2` in Euler form, it is not
 the case that every prime `q ∣ m` divides `n` to the exact power `2`.
 @paper: docs/opn_formalization_preprint.tex
-@sha256: bf9b34b856ed9ffd053ef4e4df30fbc3c78001aca207afad2ba524d91ff1819c
+@sha256: 323034c38e73da55c4fb70a070ab86f2857e82297bf535a185d1e23183d4e1e1
 @quote: "An odd perfect number $n$ is \emph{in Euler form} if $n=p^{\alpha}m^{2}$ with $p$ prime,"
 @quote: "Let $n=p^{\alpha}m^{2}$ be an odd perfect number in Euler form, that is, $p$ is prime, $p\equiv\alpha\equiv1\pmod 4$ and $\gcd(p,m)=1$. Then it is not the case that every prime $q\mid m$ divides $n$ to the exact power $2$." -/
 def paper_claim_steuerwald : Prop :=
@@ -77,7 +77,7 @@ def paper_claim_steuerwald : Prop :=
 `p` prime, `p ≡ α ≡ 1 (mod 4)` and `q₁, …, q_k` distinct odd primes different from `p` (the finite
 set `Q` of the `q_i`).
 @paper: docs/opn_formalization_preprint.tex
-@sha256: bf9b34b856ed9ffd053ef4e4df30fbc3c78001aca207afad2ba524d91ff1819c
+@sha256: 323034c38e73da55c4fb70a070ab86f2857e82297bf535a185d1e23183d4e1e1
 @quote: "No odd perfect number has the form $p^{\alpha}q_1^{2}\cdots q_k^{2}$ with $p$ prime, $p\equiv\alpha\equiv1\pmod 4$ and $q_1,\dots,q_k$ distinct odd primes different from $p$." -/
 def paper_claim_steuerwald1937 : Prop :=
   ∀ (n p α : ℕ) (Q : Finset ℕ), Odd n → 0 < n → ∑ d ∈ n.divisors, d = 2 * n →
@@ -86,7 +86,7 @@ def paper_claim_steuerwald1937 : Prop :=
 
 /-- Corollary `cor:fourth`: every odd perfect number is divisible by `q ^ 4` for some odd prime `q`.
 @paper: docs/opn_formalization_preprint.tex
-@sha256: bf9b34b856ed9ffd053ef4e4df30fbc3c78001aca207afad2ba524d91ff1819c
+@sha256: 323034c38e73da55c4fb70a070ab86f2857e82297bf535a185d1e23183d4e1e1
 @quote: "Every odd perfect number is divisible by $q^{4}$ for some odd prime $q$." -/
 def paper_claim_fourth : Prop :=
   ∀ n : ℕ, Odd n → 0 < n → ∑ d ∈ n.divisors, d = 2 * n →
@@ -100,8 +100,8 @@ theorem modEq_four_iff (a : ℕ) : Nat.ModEq 4 a 1 ↔ a % 4 = 1 := by
   constructor <;> intro h <;> omega
 
 theorem isOddPerfect_iff (n : ℕ) :
-    Opn.IsOddPerfect n ↔ (Odd n ∧ 0 < n ∧ ∑ d ∈ n.divisors, d = 2 * n) := by
-  unfold Opn.IsOddPerfect
+    _root_.IsOddPerfect n ↔ (Odd n ∧ 0 < n ∧ ∑ d ∈ n.divisors, d = 2 * n) := by
+  unfold IsOddPerfect
   rw [ArithmeticFunction.sigma_one_apply]
 
 theorem ne_zero_of_eq_mul_sq {n p α m : ℕ} (hpos : 0 < n) (h : n = p ^ α * m ^ 2) : m ≠ 0 := by
@@ -113,7 +113,7 @@ theorem cyclotomic_eval_eq (r q : ℕ) (hr : r.Prime) :
     Polynomial.eval (q : ℤ) (Polynomial.cyclotomic r ℤ) = ((∑ i ∈ Finset.range r, q ^ i : ℕ) : ℤ) := by
   haveI : Fact r.Prime := ⟨hr⟩
   rw [Polynomial.cyclotomic_prime ℤ r]
-  simp [Polynomial.eval_finset_sum]
+  simp [Polynomial.eval_finsetSum]
 
 /-! ## Lock entry `cyclotomic` -/
 
@@ -128,9 +128,7 @@ theorem intended_correspondence_cyclotomic : formal_claim_cyclotomic ↔ paper_c
   · intro h r q ℓ hr hq hl hd
     have h1 : (ℓ : ℤ) ∣ Polynomial.eval (q : ℤ) (Polynomial.cyclotomic r ℤ) := by
       rw [cyclotomic_eval_eq r q hr]
-      first
-        | exact Int.natCast_dvd_natCast.mpr hd
-        | exact_mod_cast hd
+      exact Int.natCast_dvd_natCast.mpr hd
     rcases h r q ℓ hr hq hl h1 with h2 | h2
     · exact Or.inl h2
     · right
@@ -140,9 +138,7 @@ theorem intended_correspondence_cyclotomic : formal_claim_cyclotomic ↔ paper_c
   · intro h r q ℓ hr hq hl hd
     rw [cyclotomic_eval_eq r q hr] at hd
     have hd' : ℓ ∣ ∑ i ∈ Finset.range r, q ^ i := by
-      first
-        | exact Int.natCast_dvd_natCast.mp hd
-        | exact_mod_cast hd
+      exact Int.natCast_dvd_natCast.mp hd
     rcases h r q ℓ hr hq hl hd' with h2 | h2
     · exact Or.inl h2
     · right
@@ -157,7 +153,7 @@ theorem prime_dvd_cyclotomic_locked : paper_claim_cyclotomic :=
 
 /-- The statement of `Opn.euler_form_of_odd_perfect`. -/
 def formal_claim_euler : Prop :=
-  ∀ N : ℕ, Opn.IsOddPerfect N → Nonempty (Opn.EulerForm N)
+  ∀ N : ℕ, _root_.IsOddPerfect N → Nonempty (_root_.EulerForm N)
 
 theorem intended_correspondence_euler : formal_claim_euler ↔ paper_claim_euler := by
   unfold formal_claim_euler paper_claim_euler
@@ -179,7 +175,7 @@ theorem euler_form_of_odd_perfect_locked : paper_claim_euler :=
 
 /-- The statement of `steuerwald` (the Euler form is an explicit hypothesis). -/
 def formal_claim_steuerwald : Prop :=
-  ∀ n : ℕ, Opn.IsOddPerfect n → ∀ ef : Opn.EulerForm n,
+  ∀ n : ℕ, _root_.IsOddPerfect n → ∀ ef : _root_.EulerForm n,
     (∀ q ∈ ef.m.primeFactors, n.factorization q = 2) → False
 
 theorem intended_correspondence_steuerwald :
@@ -209,7 +205,7 @@ theorem steuerwald_locked : paper_claim_steuerwald :=
 
 /-- The statement of `Opn.steuerwald_1937`. -/
 def formal_claim_steuerwald1937 : Prop :=
-  ∀ N : ℕ, Opn.IsOddPerfect N → Opn.SteuerwaldForm N → False
+  ∀ N : ℕ, _root_.IsOddPerfect N → Opn.SteuerwaldForm N → False
 
 theorem intended_correspondence_steuerwald1937 :
     formal_claim_steuerwald1937 ↔ paper_claim_steuerwald1937 := by
@@ -233,7 +229,7 @@ theorem steuerwald_1937_locked : paper_claim_steuerwald1937 :=
 
 /-- The statement of `Opn.exists_prime_pow_four_dvd_of_odd_perfect`. -/
 def formal_claim_fourth : Prop :=
-  ∀ N : ℕ, Opn.IsOddPerfect N → ∃ q : ℕ, Nat.Prime q ∧ Odd q ∧ q ^ 4 ∣ N
+  ∀ N : ℕ, _root_.IsOddPerfect N → ∃ q : ℕ, Nat.Prime q ∧ Odd q ∧ q ^ 4 ∣ N
 
 theorem intended_correspondence_fourth : formal_claim_fourth ↔ paper_claim_fourth := by
   unfold formal_claim_fourth paper_claim_fourth
