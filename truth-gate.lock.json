@@ -1,0 +1,105 @@
+{
+  "schema": 2,
+  "repo": "BenFrohman/opn-euler-steuerwald-lean",
+  "toolchain": "leanprover/lean4:v4.30.0",
+  "semantics": "Opn/Semantics.lean",
+  "generatedAtCommit": "d1d5dd657f4362ff17038521963ea6c1fb570aac",
+  "approval": {
+    "status": "PENDING AUTHOR APPROVAL",
+    "approver": "Benjamin Stanley Frohman (ORCID 0009-0006-7068-3718)",
+    "note": "Every paper_claim transcription awaits the author's sign-off (TRUTH_GATE.md). The kernel certifies only that the Lean development inhabits the locked, independently transcribed statements."
+  },
+  "standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "paper": {
+    "path": "docs/opn_formalization_preprint.tex",
+    "sha256": "bf9b34b856ed9ffd053ef4e4df30fbc3c78001aca207afad2ba524d91ff1819c"
+  },
+  "open": {
+    "ExistenceOfOddPerfectNumber": "OPEN. Not proved, not refuted, not assumed anywhere. No theorem here says an odd perfect number exists or does not exist.",
+    "note": "Ochem-Rao (2012, an odd perfect number exceeds 10^1500) is cited in the paper and is not formalized."
+  },
+  "transcriptionRegionSha256": "38adbefabaf91f9563df23db11304dcf1baced01fd8ec9a9dd72337e9406e2fb",
+  "entries": [
+    {
+      "id": "cyclotomic",
+      "approval": "PENDING AUTHOR APPROVAL",
+      "leanTheorem": "prime_dvd_cyclotomic",
+      "publicTheorem": "Opn.Semantics.prime_dvd_cyclotomic_locked",
+      "paperLabel": "thm:cyclotomic",
+      "status": "Proved outright. A prime l dividing 1 + q + ... + q^(r-1) (r, q, l prime) is r or 1 mod r.",
+      "quotes": [
+        "Let $r$, $q$ and $\\ell$ be primes such that $\\ell$ divides $\\Phi_r(q)=1+q+\\dots+q^{r-1}$. Then $\\ell=r$ or $\\ell\\equiv1\\pmod r$."
+      ],
+      "paperClaimSha256": "5dbdd863f438119b26d246a35dc04bcecec5af3b721bc2c3eb1d42ba652e646f",
+      "formalClaimSha256": "2ce487b1f8560c5981f511b45916716264fb281fdc8679b924afb3d434320e29",
+      "correspondenceSha256": "53f7164630112a21924eb85fb327a41ddae07f05b708299a004d893777233624",
+      "publicTheoremSha256": "d42dec090cd2deef552d257d39d4d0cc6def63957b6a9626e60195dbd125abca"
+    },
+    {
+      "id": "euler",
+      "approval": "PENDING AUTHOR APPROVAL",
+      "leanTheorem": "Opn.euler_form_of_odd_perfect",
+      "publicTheorem": "Opn.Semantics.euler_form_of_odd_perfect_locked",
+      "paperLabel": "thm:euler",
+      "status": "Proved outright. Every odd perfect number is p^a m^2 with p prime, p = a = 1 mod 4, gcd(p, m) = 1 (classical, not new).",
+      "quotes": [
+        "A positive integer $n$ is \\emph{perfect} if $\\sigma(n)=2n$, where $\\sigma(n)$ is the sum of the",
+        "Let $n$ be an odd perfect number. Then $n=p^{\\alpha}m^{2}$ with $p$ prime, $p\\equiv\\alpha\\equiv1\\pmod 4$ and $\\gcd(p,m)=1$."
+      ],
+      "paperClaimSha256": "02b7e7ac6917e34d7d40065ec253809a07b939a451858ebdff15cb7de774fb26",
+      "formalClaimSha256": "1847b332149002abb9e3d2ac92cb8d479c70a05d495cbf3db58b8b40ca1548fc",
+      "correspondenceSha256": "87c416e6bed3a1187c5a7afde0c5593e522180124ce3def1072ec3188716e0b6",
+      "publicTheoremSha256": "b7e0306755ae03d70844fd284e6dd70ee9c6a691021ab2772c3a2aa7f4aeed3a"
+    },
+    {
+      "id": "steuerwald",
+      "approval": "PENDING AUTHOR APPROVAL",
+      "leanTheorem": "steuerwald",
+      "publicTheorem": "Opn.Semantics.steuerwald_locked",
+      "paperLabel": "thm:steuerwald",
+      "status": "Proved outright. The Euler form is an explicit hypothesis, as in the paper: not every ordinary prime has exponent exactly 2.",
+      "quotes": [
+        "An odd perfect number $n$ is \\emph{in Euler form} if $n=p^{\\alpha}m^{2}$ with $p$ prime,",
+        "Let $n=p^{\\alpha}m^{2}$ be an odd perfect number in Euler form, that is, $p$ is prime, $p\\equiv\\alpha\\equiv1\\pmod 4$ and $\\gcd(p,m)=1$. Then it is not the case that every prime $q\\mid m$ divides $n$ to the exact power $2$."
+      ],
+      "paperClaimSha256": "d237cbdbdd4c5d28c0ca6892d53e3689f887efbc625f4c65ce55f2408a0876f6",
+      "formalClaimSha256": "11860e9b2df90c894d25e1e57a1b6d9f9c75bd67d738e02bee7e5b5fb8461466",
+      "correspondenceSha256": "e24d4aa738c33562208de55c4786d555faf555cdace0fce43c83c125fcdcbf9f",
+      "publicTheoremSha256": "cbc72513f86ef91057e5c5e047dee0d7cafd172553093c85ba8d503b6e4c39e7"
+    },
+    {
+      "id": "steuerwald1937",
+      "approval": "PENDING AUTHOR APPROVAL",
+      "leanTheorem": "Opn.steuerwald_1937",
+      "publicTheorem": "Opn.Semantics.steuerwald_1937_locked",
+      "paperLabel": "thm:steuerwald1937",
+      "status": "Proved outright. No odd perfect number is p^a q_1^2 ... q_k^2 (Euler conditions on p, a; q_i distinct odd primes != p).",
+      "quotes": [
+        "No odd perfect number has the form $p^{\\alpha}q_1^{2}\\cdots q_k^{2}$ with $p$ prime, $p\\equiv\\alpha\\equiv1\\pmod 4$ and $q_1,\\dots,q_k$ distinct odd primes different from $p$."
+      ],
+      "paperClaimSha256": "fbacd809a846d0d7404634e85ab533f376f3de4d97ff738c9e8acaec75419ea8",
+      "formalClaimSha256": "65fc81a501b0bbfaadc15a087a8def574263e869f0beed45c8beacc0f29a0898",
+      "correspondenceSha256": "1eb49759ec77af2e21e7990d695c87127be385bb7148247610d7dc9d7311d6e2",
+      "publicTheoremSha256": "bee73fe8e51cd907d2daaea339ee20cde20b5a2118f5e3d60383a8973b14e231"
+    },
+    {
+      "id": "fourth",
+      "approval": "PENDING AUTHOR APPROVAL",
+      "leanTheorem": "Opn.exists_prime_pow_four_dvd_of_odd_perfect",
+      "publicTheorem": "Opn.Semantics.exists_prime_pow_four_dvd_of_odd_perfect_locked",
+      "paperLabel": "cor:fourth",
+      "status": "Proved outright, from Euler's theorem and Steuerwald: every odd perfect number is divisible by q^4 for some odd prime q.",
+      "quotes": [
+        "Every odd perfect number is divisible by $q^{4}$ for some odd prime $q$."
+      ],
+      "paperClaimSha256": "5f4821fdcd6be93c5db794830b3960633a7ac07350de0c46d0654f3f4766844d",
+      "formalClaimSha256": "f488191add3febb14aadd00ef70e27ce1fa659d97db5b790d6cc7d4401b4197b",
+      "correspondenceSha256": "69e56c604d28c7789c329869f1a26f46caa9c8256493f0744ee39e0ffbda8bb4",
+      "publicTheoremSha256": "c5e0f342486643daf24ac83fe11ba995748992f8f323905b3d65c5ea950388ed"
+    }
+  ]
+}

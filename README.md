@@ -1,36 +1,62 @@
 # Odd Perfect Numbers: Euler Form, Steuerwald, and Cyclotomic Lemmas
 
-[![Lake manifest](https://github.com/BenFrohman/./actions/workflows/lake-manifest.yml/badge.svg?branch=main)](https://github.com/BenFrohman/./actions/workflows/lake-manifest.yml) [![Layout and headers](https://github.com/BenFrohman/./actions/workflows/layout.yml/badge.svg?branch=main)](https://github.com/BenFrohman/./actions/workflows/layout.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--7068--3718-brightgreen.svg)](https://orcid.org/0009-0006-7068-3718)
+[![Lean CI](https://github.com/BenFrohman/opn-euler-steuerwald-lean/actions/workflows/lean-ci.yml/badge.svg?branch=main)](https://github.com/BenFrohman/opn-euler-steuerwald-lean/actions/workflows/lean-ci.yml) [![Truth Gate](https://github.com/BenFrohman/opn-euler-steuerwald-lean/actions/workflows/truth-gate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/opn-euler-steuerwald-lean/actions/workflows/truth-gate.yml) [![Kernel certificate](https://github.com/BenFrohman/opn-euler-steuerwald-lean/actions/workflows/kernel-certificate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/opn-euler-steuerwald-lean/actions/workflows/kernel-certificate.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![Paper: CC BY 4.0](https://img.shields.io/badge/Paper-CC%20BY%204.0-lightgrey.svg)](LICENSE-paper) [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--7068--3718-brightgreen.svg)](https://orcid.org/0009-0006-7068-3718)
 
-Author: [Benjamin Stanley Frohman](https://orcid.org/0009-0006-7068-3718) (ORCID 0009-0006-7068-3718). Licensed under [Apache-2.0](LICENSE); see [NOTICE](NOTICE) and [CITATION.cff](CITATION.cff).
-
+Author: [Benjamin Stanley Frohman](https://orcid.org/0009-0006-7068-3718) (ORCID 0009-0006-7068-3718), Independent Researcher, Texas, United States.
+Lean code: [Apache-2.0](LICENSE). Paper (`docs/opn_formalization_preprint.tex`): [CC BY 4.0](LICENSE-paper). See [NOTICE](NOTICE) and [CITATION.cff](CITATION.cff).
 
 Lean 4 + Mathlib formalization of classical necessary conditions on odd perfect numbers.
 
-## Contents
-- `IsOddPerfect` and `EulerForm`
-- Cyclotomic divisibility lemma: primes dividing `eval q (cyclotomic r ℤ)` are `r` or `≡ 1 (mod r)`
-- Steuerwald 1937: no odd perfect number with all ordinary exponents exactly 2
+## What Lean proves
 
-## Status
-Existence of an odd perfect number remains open. These are necessary conditions only.
+All of the following are proved with no `sorry`, using only the standard axioms
+(`propext`, `Classical.choice`, `Quot.sound`):
 
-`Opn/Basic.lean` contains no `sorry`: `prime_dvd_cyclotomic` and `steuerwald` are proved from Mathlib.
-The Steuerwald proof is the elementary argument of F. Petrov (MathOverflow question 441971):
-`(p+1)/2 ∣ n` forces `3 ∣ n`, then `13 ∣ n`, and the chains through 7, 19, 127 / 13, 31, 331 /
-7, 13, 61 / 13, 61, 97 give three distinct primes `q ∣ n` with `3 ∣ q² + q + 1`, so `27 ∣ n`,
-contradicting `v₃(n) = 2`. The Lean CI workflow builds the library, prints the axioms of every
-theorem (`AxiomsCheck.lean` and the audit step) and rejects anything beyond
-`propext`, `Classical.choice`, `Quot.sound`.
+- `prime_dvd_cyclotomic`: a prime `ℓ` dividing `Φ_r(q)` (`r`, `q` prime) is `r` or `≡ 1 (mod r)`.
+- `Opn.euler_form_of_odd_perfect`: **Euler's theorem.** Every odd perfect number `N` is `p^α m²` with `p`
+  prime, `p ≡ α ≡ 1 (mod 4)` and `gcd(p, m) = 1` (stated as `Nonempty (EulerForm N)`).
+- `steuerwald`: if `n` is an odd perfect number and `EulerForm n` is given, then it is not the case that
+  every prime `q ∣ m` has `n.factorization q = 2`. (`EulerForm n` is an explicit hypothesis of this theorem.)
+- `Opn.steuerwald_1937`: **Steuerwald (1937).** No odd perfect number has the form `p^α ∏ q²` with `p`
+  prime, `p ≡ α ≡ 1 (mod 4)` and `q` ranging over a finite set of distinct odd primes different from `p`.
+- `Opn.exists_prime_pow_four_dvd_of_odd_perfect`: every odd perfect number is divisible by `q⁴` for some odd
+  prime `q`.
+- Helpers, also proved: `no_prime_pow_perfect` (no prime power `p^α` with `p ≥ 3` is perfect),
+  `Opn.three_dvd_phi3` (`q % 3 = 1 → 3 ∣ 1 + q + q²`), the finite-chain lemmas and
+  `Opn.steuerwald_three_in_qs_contradiction`.
 
-No Truth Gate lock (`Semantics.lean` / `paper_claim`) exists in this repository yet.
+The elementary Steuerwald argument is due to F. Petrov (MathOverflow question 441971): `(p+1)/2 ∣ n` forces
+`3 ∣ n`, then `13 ∣ n`, and the chains through 7, 19, 127 / 13, 31, 331 / 7, 13, 61 / 13, 61, 97 give three
+distinct primes `q ∣ n` with `3 ∣ q² + q + 1`, so `27 ∣ n`, contradicting `v₃(n) = 2`.
 
-The equal-exponent exclusion for `3 ≤ r ≤ 83` is already machine-verified in the independent library at mathdiscoveries.org / github.com/mathdiscoveries/odd-perfect-equal-exponents.
+## What is open (and not claimed)
+
+**The existence of an odd perfect number is open.** Nothing here proves or refutes it, and no theorem here
+assumes it. Every result above is a necessary condition on a hypothetical odd perfect number. No bound on an
+odd perfect number is proved here (Ochem and Rao, 2012, `> 10^1500`, is cited only).
+
+## Truth Gate
+
+`Opn/Semantics.lean` restates each of the five theorems above in Mathlib vocabulary only (`paper_claim_<id>`),
+proves `formal_claim_<id> ↔ paper_claim_<id>`, and pins the paper's sha256 and verbatim quotes in
+`truth-gate.lock.json`. See [TRUTH_GATE.md](TRUTH_GATE.md). **Every transcription is PENDING AUTHOR APPROVAL.**
+The `Paper PDF` workflow builds `docs/opn_formalization_preprint.tex` with Tectonic (pinned to the lock).
+
+## CI
+
+- `Lean CI`: layout, headers, `lake build` of every library, `#print axioms` of every theorem
+  (`AxiomsCheck.lean` and a generated audit of every theorem), sorry/admit/native_decide/axiom scan.
+- `Kernel certificate`: rebuild, coverage, axiom audit, and a replay of every module through the external
+  kernel checker.
+- `Truth Gate` and `Paper PDF`: as above.
+
+## Related context (not formalized here)
+
+The equal-exponent exclusion for `3 ≤ r ≤ 83` is machine-verified in the independent library at
+github.com/mathdiscoveries/odd-perfect-equal-exponents.
 
 ## Build
+
 ```
 lake build
 ```
-
-## Axioms
-All theorems depend only on standard Lean axioms.
