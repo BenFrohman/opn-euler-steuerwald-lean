@@ -34,7 +34,7 @@ needs `q % 3 = 1`: for `q = 2` the sum is `7`, so the weaker statement is false 
 
 `Opn/Semantics.lean` and `truth-gate.lock.json` lock five statements (`cyclotomic`, `euler`, `steuerwald`,
 `steuerwald1937`, `fourth`), each as an independent Mathlib-vocabulary `paper_claim` with a proved
-`formal_claim ↔ paper_claim`. **All five transcriptions are PENDING AUTHOR APPROVAL.** See `TRUTH_GATE.md`.
+`formal_claim ↔ paper_claim`. **All five transcriptions are APPROVED** by Benjamin Stanley Frohman ("Ok approved then. Thanks.", 2026-12-09 23:30 CT; "100% agree", 2026-12-09 23:31 CT). See `TRUTH_GATE.md`.
 `.github/workflows/paper.yml` builds `docs/opn_formalization_preprint.tex` to PDF, pinned to the lock.
 
 ## CI

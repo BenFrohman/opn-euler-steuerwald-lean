@@ -69,10 +69,13 @@ the one pinned in `truth-gate.lock.json`, and uploads the PDF as the artifact `p
 
 ## Approval status
 
-Every `paper_claim` transcription is **PENDING AUTHOR APPROVAL** until the author signs off
-(`truth-gate.lock.json`, field `approval`, and the `approval` field of every entry). The kernel certifies only
-that the Lean development proves the locked, independently transcribed statements; it cannot check that a
-transcription says what the author meant.
+Every `paper_claim` transcription is **APPROVED** by Benjamin Stanley Frohman, who signed off in his own
+typed words on 2026-12-09 with "Ok approved then. Thanks." at 23:30 CT and "100% agree" at 23:31 CT, each a
+threaded reply to a request for his sign-off on these 5 transcriptions (`truth-gate.lock.json`, field `approval`,
+and the `approval` field of every entry; scope: all 5 lock entries cyclotomic, euler, steuerwald,
+steuerwald1937, fourth). The kernel certifies only that the Lean development proves the locked, independently
+transcribed statements; it cannot check that a transcription says what the author meant.
+A change to a locked statement needs the author's explicit approval again and a new lock.
 
 ## Rule for new theorems
 

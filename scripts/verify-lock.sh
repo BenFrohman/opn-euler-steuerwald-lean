@@ -132,4 +132,5 @@ if "sorryAx" in text: print("sorryAx present"); sys.exit(1)
 if names - seen: print("missing reports for:", sorted(names - seen)); sys.exit(1)
 sys.exit(1 if bad else 0)
 PY
-echo "TRUTH GATE PASS (technical; paper_claim transcriptions PENDING AUTHOR APPROVAL) at $(git rev-parse HEAD) toolchain $(cat lean-toolchain)"
+APPROVAL_STATUS=$(python3 -c "import json; print(json.load(open('$LOCK', encoding='utf-8'))['approval']['status'])")
+echo "TRUTH GATE PASS (technical; paper_claim transcriptions $APPROVAL_STATUS) at $(git rev-parse HEAD) toolchain $(cat lean-toolchain)"

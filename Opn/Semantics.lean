@@ -31,9 +31,9 @@ For every theorem or corollary that the paper states with a Lean name there is o
 `scripts/verify-lock.sh` checks all of this and pins it by sha256 in `truth-gate.lock.json`.
 Never edit this file or the lock to make the gate pass (see `TRUTH_GATE.md`).
 
-**Transcription status: PENDING AUTHOR APPROVAL** (Frohman, Benjamin Stanley). Until the author
-approves them in writing, a green gate certifies only that each public theorem inhabits the locked
-proposition.
+**Transcription status: APPROVED** (Frohman, Benjamin Stanley), in his own typed words on 2026-12-09:
+"Ok approved then. Thanks." (23:30 CT) and "100% agree" (23:31 CT). A green gate certifies only that each
+public theorem inhabits the locked proposition.
 
 Nothing here is conditional on an unproved statement: every locked statement is proved outright.
 Theorem `thm:steuerwald` has the Euler form as an explicit hypothesis, exactly as the paper states it.

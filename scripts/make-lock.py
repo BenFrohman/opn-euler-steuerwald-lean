@@ -52,10 +52,16 @@ lock = {
     "semantics": SEM_PATH,
     "generatedAtCommit": commit,
     "approval": {
-        "status": "PENDING AUTHOR APPROVAL",
+        "status": "APPROVED",
         "approver": "Benjamin Stanley Frohman (ORCID 0009-0006-7068-3718)",
-        "note": "Every paper_claim transcription awaits the author's sign-off (TRUTH_GATE.md). The kernel "
-                "certifies only that the Lean development inhabits the locked, independently transcribed statements.",
+        "approvedBy": "Benjamin Stanley Frohman",
+        "approvedAt": "2026-12-09 23:30 CT",
+        "quotes": [
+          "Ok approved then. Thanks. (2026-12-09 23:30 CT; threaded reply to the request for his sign-off on the 5 transcriptions)",
+          "100% agree (2026-12-09 23:31 CT; threaded reply to the message ending 'To publish it, I still need your typed sign-off on its 5 transcriptions.')"
+        ],
+        "scope": "All 5 lock entries (cyclotomic, euler, steuerwald, steuerwald1937, fourth): the paper_claim transcriptions in Opn/Semantics.lean",
+        "note": "Approved by Benjamin Stanley Frohman in his own typed words on 2026-12-09: \"Ok approved then. Thanks.\" at 23:30 CT and \"100% agree\" at 23:31 CT, each a threaded reply to a request for his sign-off on these 5 transcriptions. The approval covers the transcriptions only: the kernel certifies that the Lean development inhabits the locked, independently transcribed statements; it cannot check that a transcription says what the author meant. No statement, quote, paper_claim or hash changed when this approval was recorded. The existence of an odd perfect number remains open."
     },
     "standard_axioms": ["propext", "Classical.choice", "Quot.sound"],
     "paper": {"path": PAPER, "sha256": sha(open(PAPER, "rb").read())},
@@ -68,7 +74,7 @@ lock = {
 }
 for i, full, pub, label in ENTRIES:
     lock["entries"].append({
-        "id": i, "approval": "PENDING AUTHOR APPROVAL", "leanTheorem": full, "publicTheorem": "Opn.Semantics." + pub,
+        "id": i, "approval": "APPROVED", "leanTheorem": full, "publicTheorem": "Opn.Semantics." + pub,
         "paperLabel": label, "status": NOTES[i], "quotes": quotes(i),
         "paperClaimSha256": sha(block("def", "paper_claim_" + i).encode()),
         "formalClaimSha256": sha(block("def", "formal_claim_" + i).encode()),
