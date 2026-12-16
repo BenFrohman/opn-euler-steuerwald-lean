@@ -8,7 +8,7 @@ A Lean 4 + Mathlib formalization of two classical necessary conditions on odd pe
 - Toolchain: `leanprover/lean4:v4.30.0`, Mathlib tag `v4.30.0`
 - Code licence: Apache-2.0 (see [LICENSE](LICENSE) and [NOTICE](NOTICE)). The paper in `docs/` is CC BY 4.0.
 - Author: Benjamin Stanley Frohman, Independent Researcher, Texas, United States (ORCID 0009-0006-7068-3718)
-- AI assistance: Much of the Lean code was drafted with my AI collaborator, Mr. Pumpkin Head (AI coding agents working under my direction). I chose the results, reviewed the statements against the paper, and the official CI kernel check above is what certifies them.
+- AI assistance: Much of the Lean code was drafted with my AI collaborator, Mr. Pumpkin Head (AI coding agents working under my direction). I chose the results, reviewed the statements against the paper, and the official CI kernel check below is what certifies them.
 
 ## What Lean proves (verbatim)
 
