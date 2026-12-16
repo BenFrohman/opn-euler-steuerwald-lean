@@ -7,6 +7,8 @@ Lean code: [Apache-2.0](LICENSE). Paper (`docs/opn_formalization_preprint.tex`):
 
 Lean 4 + Mathlib formalization of classical necessary conditions on odd perfect numbers.
 
+Paper: [10.5281/zenodo.25035963](https://doi.org/10.5281/zenodo.25035963) (v1.0.1, December 10, 2026), whose PDF is built from this repository at commit `6343356`.
+
 ## What Lean proves
 
 All of the following are proved with no `sorry`, using only the standard axioms
