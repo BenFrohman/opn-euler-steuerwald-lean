@@ -3,8 +3,8 @@
 A Lean 4 + Mathlib formalization of two classical necessary conditions on odd perfect numbers. This is formalization work: it checks known theorems in the Lean kernel. It does not prove anything new about odd perfect numbers, and the existence of an odd perfect number remains open.
 
 - Repository: https://github.com/BenFrohman/opn-euler-steuerwald-lean
-- Pull request: [#14](https://github.com/BenFrohman/opn-euler-steuerwald-lean/pull/14) (branch `bridge/nat-perfect`, based on main `e890d49`), not merged yet
-- Checked commit: [`979ee79fbcf16dd2f96b986aca939ba3c6580b3e`](https://github.com/BenFrohman/opn-euler-steuerwald-lean/commit/979ee79fbcf16dd2f96b986aca939ba3c6580b3e) (PR #14 head that adds the `Nat.Perfect` module; CI checked the PR merge commit `4862ba29b936e8733b175aec97864f8fcab24a84`, 2026-12-16, CT)
+- Pull request: [#14](https://github.com/BenFrohman/opn-euler-steuerwald-lean/pull/14) (branch `bridge/nat-perfect`, based on main `e890d49`)
+- Checked commit: [`2960ebab2e34b30d2a1610a030df3884b5e7f68a`](https://github.com/BenFrohman/opn-euler-steuerwald-lean/commit/2960ebab2e34b30d2a1610a030df3884b5e7f68a) (previous green PR #14 head; CI checked the PR merge commit `25b74732343d23138aa84c89a876b18be8d1f847`, 2026-12-16, CT). The later PR #14 commit adds the reserved new-version DOI 10.5281/zenodo.25296104 to the paper and updates this README; it is checked by its own CI runs and by the merge commit on main.
 - Toolchain: `leanprover/lean4:v4.30.0`, Mathlib tag `v4.30.0`
 - Code licence: Apache-2.0 (see [LICENSE](LICENSE) and [NOTICE](NOTICE)). The paper in `docs/` is CC BY 4.0.
 - Author: Benjamin Stanley Frohman, Independent Researcher, Texas, United States (ORCID 0009-0006-7068-3718)
@@ -112,7 +112,7 @@ The bridge lemma `Opn.isOddPerfect_iff_nat_perfect` is proved with Mathlib's `Na
 
 ## Kernel check (from the official CI run on PR #14, not from a local build)
 
-`lake build` succeeds on the PR #14 merge commit `4862ba2` (head `979ee79`): "Build completed successfully (8487 jobs)." ([Lean CI run](https://github.com/BenFrohman/opn-euler-steuerwald-lean/actions/runs/49820034116), [Kernel certificate run](https://github.com/BenFrohman/opn-euler-steuerwald-lean/actions/runs/49820034263)). The `.lean` files contain 0 occurrences of `sorry`, `admit`, `native_decide`, `ofReduceBool` or `sorryAx`, and no `axiom` declarations (CI scan over 15 tracked files). All 12 repository modules are replayed through Lean's kernel checker (leanchecker, one module per run): 12 of 12, 0 failures. Mathlib itself is not replayed, and the checker is a documented patched LeanChecker (CI changes its prefix match to an exact module match).
+`lake build` succeeds on the PR #14 merge commit `25b7473` (head `2960eba`): "Build completed successfully (8487 jobs)." ([Lean CI run](https://github.com/BenFrohman/opn-euler-steuerwald-lean/actions/runs/49821278391), [Kernel certificate run](https://github.com/BenFrohman/opn-euler-steuerwald-lean/actions/runs/49821279062)). The `.lean` files contain 0 occurrences of `sorry`, `admit`, `native_decide`, `ofReduceBool` or `sorryAx`, and no `axiom` declarations (CI scan over 15 tracked files). All 12 repository modules are replayed through Lean's kernel checker (leanchecker, one module per run): 12 of 12, 0 failures. Mathlib itself is not replayed, and the checker is a documented patched LeanChecker (CI changes its prefix match to an exact module match).
 
 The Kernel certificate audit printed, for the six new theorems:
 
@@ -125,7 +125,7 @@ The Kernel certificate audit printed, for the six new theorems:
 'Opn.exists_ordinary_exponent_ge_two_of_odd_and_perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-`lake env lean AxiomsCheck.lean` printed (Lean CI run 49820034116):
+`lake env lean AxiomsCheck.lean` printed (Lean CI run 49821278391):
 
 ```
 'prime_dvd_cyclotomic' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -150,12 +150,12 @@ CI also reports compiler warnings (deprecated `push_neg`, unused variables); the
 
 ## Semantics lock ("Truth Gate")
 
-`Opn/Semantics.lean` restates each of the five main theorems above in Mathlib vocabulary only (`paper_claim_<id>`, with a verbatim quote from the paper and the paper's sha256 `e075a260251264f0575c34e977ae943a5ff7fd0beaa7c00e3d6880eca84a498f`), and proves `formal_claim_<id> ↔ paper_claim_<id>` in both directions (not by `Iff.rfl`). The lock is pinned in `truth-gate.lock.json` and checked by the [Truth Gate run](https://github.com/BenFrohman/opn-euler-steuerwald-lean/actions/runs/49820034124) on PR #14, which passed. In PR #14 the paper's sentence "Every restatement was approved by the author on 2026-12-09" was removed, a visible date (December 16, 2026, CT) was added, and the lock was re-pinned to the new paper sha256 `e075a260251264f0575c34e977ae943a5ff7fd0beaa7c00e3d6880eca84a498f`, with no locked statement changed. See [TRUTH_GATE.md](TRUTH_GATE.md).
+`Opn/Semantics.lean` restates each of the five main theorems above in Mathlib vocabulary only (`paper_claim_<id>`, with a verbatim quote from the paper and the paper's sha256 `a04301fb4b06414031b46752c0444233365d194168196c7b8e8ad784f4462096`), and proves `formal_claim_<id> ↔ paper_claim_<id>` in both directions (not by `Iff.rfl`). The lock is pinned in `truth-gate.lock.json` and checked by the [Truth Gate run](https://github.com/BenFrohman/opn-euler-steuerwald-lean/actions/runs/49821278789) on PR #14, which passed. In PR #14 the paper's sentence "Every restatement was approved by the author on 2026-12-09" was removed, a visible date (December 16, 2026, CT) was added, and the lock was re-pinned to the new paper sha256 `e075a260251264f0575c34e977ae943a5ff7fd0beaa7c00e3d6880eca84a498f`, with no locked statement changed. The DOI placeholder was then replaced by the reserved new-version DOI 10.5281/zenodo.25296104, and the lock was re-pinned to the paper sha256 `a04301fb4b06414031b46752c0444233365d194168196c7b8e8ad784f4462096`, again with no locked statement changed (APPROVED UNDER STANDING RULE OF 2026-12-15). See [TRUTH_GATE.md](TRUTH_GATE.md).
 
 ## Rebuild
 
 ```
-git clone https://github.com/BenFrohman/opn-euler-steuerwald-lean.git && cd opn-euler-steuerwald-lean && git checkout 979ee79fbcf16dd2f96b986aca939ba3c6580b3e && lake exe cache get && lake build && lake env lean AxiomsCheck.lean
+git clone https://github.com/BenFrohman/opn-euler-steuerwald-lean.git && cd opn-euler-steuerwald-lean && git checkout 2960ebab2e34b30d2a1610a030df3884b5e7f68a && lake exe cache get && lake build && lake env lean AxiomsCheck.lean
 ```
 
 (Requires `elan`; the toolchain is read from `lean-toolchain`.)
