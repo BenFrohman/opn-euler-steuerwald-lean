@@ -5,9 +5,10 @@ Authors: Benjamin Stanley Frohman
 -/
 
 import Opn.Basic
+import Opn.NatPerfect
 
 /-!
 # Opn
 
-Library root; imports `Opn.Basic`.
+Library root; imports `Opn.Basic` and `Opn.NatPerfect`.
 -/

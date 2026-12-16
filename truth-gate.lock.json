@@ -3,7 +3,7 @@
   "repo": "BenFrohman/opn-euler-steuerwald-lean",
   "toolchain": "leanprover/lean4:v4.30.0",
   "semantics": "Opn/Semantics.lean",
-  "generatedAtCommit": "d05026313f2ec36e5e6e3c704bdac76d16680a8c",
+  "generatedAtCommit": "d0fd59ebc4c6d4bec7323e1f88abeef30d7464a4",
   "approval": {
     "status": "APPROVED",
     "approver": "Benjamin Stanley Frohman (ORCID 0009-0006-7068-3718)",
@@ -23,13 +23,13 @@
   ],
   "paper": {
     "path": "docs/opn_formalization_preprint.tex",
-    "sha256": "7f578ce6b6da81b289c5a98e860084b14707d3e32ce2c87c16d0cea14962d7bc"
+    "sha256": "a04301fb4b06414031b46752c0444233365d194168196c7b8e8ad784f4462096"
   },
   "open": {
     "ExistenceOfOddPerfectNumber": "OPEN. Not proved, not refuted, not assumed anywhere. No theorem here says an odd perfect number exists or does not exist.",
     "note": "Ochem-Rao (2012, an odd perfect number exceeds 10^1500) is cited in the paper and is not formalized."
   },
-  "transcriptionRegionSha256": "e485b259e18dfcfa8e3497fa812af9a4ee645e8008c4537054530e27f643ddfd",
+  "transcriptionRegionSha256": "359eb467affe3eb9c97cd077a755aa1b116ad3a11884d091550acef9e3c5c9bd",
   "entries": [
     {
       "id": "cyclotomic",
@@ -108,5 +108,26 @@
       "correspondenceSha256": "69e56c604d28c7789c329869f1a26f46caa9c8256493f0744ee39e0ffbda8bb4",
       "publicTheoremSha256": "c5e0f342486643daf24ac83fe11ba995748992f8f323905b3d65c5ea950388ed"
     }
-  ]
+  ],
+  "repin": {
+    "date": "2026-12-16",
+    "status": "APPROVED UNDER STANDING RULE OF 2026-12-15",
+    "change": "Paper docs/opn_formalization_preprint.tex: the DOI placeholder on the date line was replaced by the reserved new-version DOI 10.5281/zenodo.25296104 (new version of 10.5281/zenodo.25035963, concept 24611531). The visible date December 16, 2026 (CT) is unchanged and matches the draft record date 2026-12-16. The paper prints no version number.",
+    "previousPaperSha256": "e075a260251264f0575c34e977ae943a5ff7fd0beaa7c00e3d6880eca84a498f",
+    "paperSha256": "a04301fb4b06414031b46752c0444233365d194168196c7b8e8ad784f4462096",
+    "statementsChanged": false,
+    "note": "Re-pin of the paper sha256 only. No locked statement, paper_claim, formal_claim, correspondence, public theorem or quote changed; only the @sha256 provenance lines in the paper_claim doc comments were updated to the new paper sha256 (which also changes transcriptionRegionSha256, since that region contains those lines). Recorded APPROVED UNDER STANDING RULE OF 2026-12-15. The 2026-12-09 approval of the 5 transcriptions above is kept as recorded.",
+    "previousRepin": {
+      "date": "2026-12-16",
+      "approver": "Benjamin Stanley Frohman (ORCID 0009-0006-7068-3718)",
+      "approvedBy": "Benjamin Stanley Frohman",
+      "approvedAt": "2026-12-16 08:26 CT",
+      "quote": "Yes, remove the approval line and re-pin the Truth Gate lock",
+      "change": "Paper docs/opn_formalization_preprint.tex: removed the sentence 'Every restatement was approved by the author on 2026-12-09.'; added the visible date December 16, 2026 (CT) and a DOI TODO line (new-version DOI not yet reserved by Zenodo).",
+      "previousPaperSha256": "7f578ce6b6da81b289c5a98e860084b14707d3e32ce2c87c16d0cea14962d7bc",
+      "paperSha256": "e075a260251264f0575c34e977ae943a5ff7fd0beaa7c00e3d6880eca84a498f",
+      "statementsChanged": false,
+      "note": "Re-pin of the paper sha256 only, approved by Benjamin Stanley Frohman in his own typed words on 2026-12-16 at 08:26 CT. No locked statement, paper_claim, formal_claim, correspondence, public theorem or quote changed; only the @sha256 provenance lines in the paper_claim doc comments were updated to the new paper sha256. The 2026-12-09 approval of the 5 transcriptions above is kept as recorded."
+    }
+  }
 }
