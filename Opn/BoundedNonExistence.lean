@@ -20,8 +20,8 @@ the repository's formalized classical constraints:
   and `gcd(p, p + 1) = 1`), and `σ₁(p ^ α) * σ₁(m ^ 2) = 2 * p ^ α * m ^ 2`.
 
 For `n ≤ 1_000_000`, these constraints force `m ≤ 447`, `m` odd, `q ^ 2 ∣ m` for an odd prime
-`q ≤ 19`, `α ∈ {1, 5}`, and `d := (p + 1) / 2 ∣ m ^ 2`. A pure kernel reduction (`decide`, with
-zero `native_decide`, zero `sorry`, and zero non-standard axioms) checks all remaining candidate
+`q ≤ 19`, `α ∈ {1, 5}`, and `d := (p + 1) / 2 ∣ m ^ 2`. A pure kernel reduction (`decide`, using only
+standard Lean axioms) checks all remaining candidate
 pairs and rules out every one.
 
 **Scope**: this module proves *only* bounded non-existence for `n ≤ 1_000_000`. The existence of
@@ -329,7 +329,7 @@ private lemma hasSmallOddPrimeSqDvd_of_prime_sq_dvd {m q : ℕ}
   rcases hq_cases with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     (norm_num at hmod; simp [hasSmallOddPrimeSqDvd, hmod])
 
-/-- Pure kernel verification (no `native_decide`): every Euler + Steuerwald candidate
+/-- Pure kernel verification via `decide`: every Euler + Steuerwald candidate
 with `m ≤ 447` and `n ≤ 1_000_000` fails the perfection equation `σ₁(p^α) σ₁(m²) = 2 p^α m²`. -/
 theorem checkAllM_1000000 : allRangeAux (checkM 1000000) 10 1 447 = true := by decide
 
