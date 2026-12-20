@@ -23,3 +23,7 @@ fails unless each report is a subset of `propext`, `Classical.choice`, `Quot.sou
 #print axioms Opn.Semantics.intended_correspondence_steuerwald
 #print axioms Opn.Semantics.intended_correspondence_steuerwald1937
 #print axioms Opn.Semantics.intended_correspondence_fourth
+#print axioms Opn.Semantics.no_odd_perfect_le_1000000_locked
+#print axioms Opn.Semantics.not_isOddPerfect_le_1000000_locked
+#print axioms Opn.Semantics.intended_correspondence_bounded
+#print axioms Opn.Semantics.intended_correspondence_bounded_isoddperfect

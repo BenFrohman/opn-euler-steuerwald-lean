@@ -7,6 +7,7 @@ Authors: Benjamin Stanley Frohman
 import Opn.Basic
 import Opn.Euler
 import Opn.SteuerwaldWiring
+import Opn.BoundedNonExistence
 
 /-!
 # Truth Gate: the semantics lock for `docs/opn_formalization_preprint.tex`
@@ -46,7 +47,7 @@ namespace Opn.Semantics
 /-- Theorem `thm:cyclotomic`: for primes `r`, `q`, `ℓ`, if `ℓ` divides `1 + q + ⋯ + q ^ (r - 1)`
 (the value `Φ_r(q)`, written out), then `ℓ = r` or `ℓ ≡ 1 (mod r)`.
 @paper: docs/opn_formalization_preprint.tex
-@sha256: a04301fb4b06414031b46752c0444233365d194168196c7b8e8ad784f4462096
+@sha256: a905503021487ba61930fe74c2786979f93488be41dcf4e4f75baed0d0e363ac
 @quote: "Let $r$, $q$ and $\ell$ be primes such that $\ell$ divides $\Phi_r(q)=1+q+\dots+q^{r-1}$. Then $\ell=r$ or $\ell\equiv1\pmod r$." -/
 def paper_claim_cyclotomic : Prop :=
   ∀ r q ℓ : ℕ, r.Prime → q.Prime → ℓ.Prime →
@@ -55,7 +56,7 @@ def paper_claim_cyclotomic : Prop :=
 /-- Theorem `thm:euler`: every odd perfect number (`n` odd, positive, the sum of its divisors equal
 to `2 n`) is `p ^ α * m ^ 2` with `p` prime, `p ≡ α ≡ 1 (mod 4)` and `gcd p m = 1`.
 @paper: docs/opn_formalization_preprint.tex
-@sha256: a04301fb4b06414031b46752c0444233365d194168196c7b8e8ad784f4462096
+@sha256: a905503021487ba61930fe74c2786979f93488be41dcf4e4f75baed0d0e363ac
 @quote: "A positive integer $n$ is \emph{perfect} if $\sigma(n)=2n$, where $\sigma(n)$ is the sum of the"
 @quote: "Let $n$ be an odd perfect number. Then $n=p^{\alpha}m^{2}$ with $p$ prime, $p\equiv\alpha\equiv1\pmod 4$ and $\gcd(p,m)=1$." -/
 def paper_claim_euler : Prop :=
@@ -65,7 +66,7 @@ def paper_claim_euler : Prop :=
 /-- Theorem `thm:steuerwald`: for an odd perfect number `n = p ^ α * m ^ 2` in Euler form, it is not
 the case that every prime `q ∣ m` divides `n` to the exact power `2`.
 @paper: docs/opn_formalization_preprint.tex
-@sha256: a04301fb4b06414031b46752c0444233365d194168196c7b8e8ad784f4462096
+@sha256: a905503021487ba61930fe74c2786979f93488be41dcf4e4f75baed0d0e363ac
 @quote: "An odd perfect number $n$ is \emph{in Euler form} if $n=p^{\alpha}m^{2}$ with $p$ prime,"
 @quote: "Let $n=p^{\alpha}m^{2}$ be an odd perfect number in Euler form, that is, $p$ is prime, $p\equiv\alpha\equiv1\pmod 4$ and $\gcd(p,m)=1$. Then it is not the case that every prime $q\mid m$ divides $n$ to the exact power $2$." -/
 def paper_claim_steuerwald : Prop :=
@@ -77,7 +78,7 @@ def paper_claim_steuerwald : Prop :=
 `p` prime, `p ≡ α ≡ 1 (mod 4)` and `q₁, …, q_k` distinct odd primes different from `p` (the finite
 set `Q` of the `q_i`).
 @paper: docs/opn_formalization_preprint.tex
-@sha256: a04301fb4b06414031b46752c0444233365d194168196c7b8e8ad784f4462096
+@sha256: a905503021487ba61930fe74c2786979f93488be41dcf4e4f75baed0d0e363ac
 @quote: "No odd perfect number has the form $p^{\alpha}q_1^{2}\cdots q_k^{2}$ with $p$ prime, $p\equiv\alpha\equiv1\pmod 4$ and $q_1,\dots,q_k$ distinct odd primes different from $p$." -/
 def paper_claim_steuerwald1937 : Prop :=
   ∀ (n p α : ℕ) (Q : Finset ℕ), Odd n → 0 < n → ∑ d ∈ n.divisors, d = 2 * n →
@@ -86,11 +87,28 @@ def paper_claim_steuerwald1937 : Prop :=
 
 /-- Corollary `cor:fourth`: every odd perfect number is divisible by `q ^ 4` for some odd prime `q`.
 @paper: docs/opn_formalization_preprint.tex
-@sha256: a04301fb4b06414031b46752c0444233365d194168196c7b8e8ad784f4462096
+@sha256: a905503021487ba61930fe74c2786979f93488be41dcf4e4f75baed0d0e363ac
 @quote: "Every odd perfect number is divisible by $q^{4}$ for some odd prime $q$." -/
 def paper_claim_fourth : Prop :=
   ∀ n : ℕ, Odd n → 0 < n → ∑ d ∈ n.divisors, d = 2 * n →
     ∃ q : ℕ, q.Prime ∧ q % 2 = 1 ∧ q ^ 4 ∣ n
+
+/-- Theorem `thm:bounded`: no natural number `n ≤ 1_000_000` is both odd and perfect
+(positive with the sum of its divisors equal to `2 * n`).
+@paper: docs/opn_formalization_preprint.tex
+@sha256: a905503021487ba61930fe74c2786979f93488be41dcf4e4f75baed0d0e363ac
+@quote: "For every integer $n\le 1{,}000{,}000$, it is not the case that $n$ is odd and $n$ is perfect." -/
+def paper_claim_bounded : Prop :=
+  ∀ n : ℕ, n ≤ 1000000 → ¬ (Odd n ∧ 0 < n ∧ ∑ d ∈ n.divisors, d = 2 * n)
+
+/-- Corollary `cor:bounded`: no natural number `n ≤ 1_000_000` is odd, positive, and has the
+sum of its positive divisors equal to `2 * n`.
+@paper: docs/opn_formalization_preprint.tex
+@sha256: a905503021487ba61930fe74c2786979f93488be41dcf4e4f75baed0d0e363ac
+@quote: "A positive integer $n$ is \emph{perfect} if $\sigma(n)=2n$, where $\sigma(n)$ is the sum of the"
+@quote: "For every integer $n\le 1{,}000{,}000$, $n$ does not satisfy the repository's predicate \lean{IsOddPerfect}." -/
+def paper_claim_bounded_isoddperfect : Prop :=
+  ∀ n : ℕ, n ≤ 1000000 → Odd n → 0 < n → ∑ d ∈ n.divisors, d ≠ 2 * n
 -- END PAPER TRANSCRIPTION
 
 /-! ## Helpers (not part of the lock) -/
@@ -245,5 +263,44 @@ theorem intended_correspondence_fourth : formal_claim_fourth ↔ paper_claim_fou
 theorem exists_prime_pow_four_dvd_of_odd_perfect_locked : paper_claim_fourth :=
   (intended_correspondence_fourth).mp
     (fun N hperf => Opn.exists_prime_pow_four_dvd_of_odd_perfect hperf)
+
+/-! ## Lock entry `bounded` -/
+
+/-- The statement of `Opn.no_odd_perfect_le_1000000`. -/
+def formal_claim_bounded : Prop :=
+  ∀ n ≤ 1000000, ¬ (Odd n ∧ n.Perfect)
+
+theorem intended_correspondence_bounded : formal_claim_bounded ↔ paper_claim_bounded := by
+  unfold formal_claim_bounded paper_claim_bounded
+  constructor
+  · intro h n hn ⟨hodd, hpos, hsum⟩
+    exact h n hn ⟨hodd, (Nat.perfect_iff_sum_divisors_eq_two_mul hpos).mpr hsum⟩
+  · intro h n hn ⟨hodd, hperf⟩
+    have hpos : 0 < n := hperf.2
+    exact h n hn ⟨hodd, hpos, (Nat.perfect_iff_sum_divisors_eq_two_mul hpos).mp hperf⟩
+
+theorem no_odd_perfect_le_1000000_locked : paper_claim_bounded :=
+  (intended_correspondence_bounded).mp
+    (fun n hn h => Opn.no_odd_perfect_le_1000000 n hn h)
+
+/-! ## Lock entry `bounded_isoddperfect` -/
+
+/-- The statement of `Opn.not_isOddPerfect_le_1000000`. -/
+def formal_claim_bounded_isoddperfect : Prop :=
+  ∀ n ≤ 1000000, ¬ _root_.IsOddPerfect n
+
+theorem intended_correspondence_bounded_isoddperfect :
+    formal_claim_bounded_isoddperfect ↔ paper_claim_bounded_isoddperfect := by
+  unfold formal_claim_bounded_isoddperfect paper_claim_bounded_isoddperfect
+  constructor
+  · intro h n hn hodd hpos hsum
+    exact h n hn ((isOddPerfect_iff n).mpr ⟨hodd, hpos, hsum⟩)
+  · intro h n hn hperf
+    obtain ⟨hodd, hpos, hsum⟩ := (isOddPerfect_iff n).mp hperf
+    exact h n hn hodd hpos hsum
+
+theorem not_isOddPerfect_le_1000000_locked : paper_claim_bounded_isoddperfect :=
+  (intended_correspondence_bounded_isoddperfect).mp
+    (fun n hn h => Opn.not_isOddPerfect_le_1000000 n hn h)
 
 end Opn.Semantics

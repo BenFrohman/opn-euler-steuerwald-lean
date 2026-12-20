@@ -6,6 +6,8 @@ Authors: Benjamin Stanley Frohman
 
 import Opn.Basic
 import Opn.Euler
+import Opn.NatPerfect
+import Opn.BoundedNonExistence
 import Opn.SteuerwaldClose
 import Opn.SteuerwaldAssembly
 import Opn.SteuerwaldCore
@@ -36,3 +38,9 @@ Machine-checked Lean 4 module.
 #print axioms thirteen_dvd_of_three_sq_dvd
 #print axioms sixtyone_dvd_of_thirteen_sq_dvd
 #print axioms ninetyseven_dvd_of_sixtyone_sq_dvd
+#print axioms Opn.sigma_euler_form_eq
+#print axioms Opn.half_succ_prime_dvd_sq
+#print axioms Opn.sumDivisorsSq_eq
+#print axioms Opn.checkAllM_1000000
+#print axioms Opn.no_odd_perfect_le_1000000
+#print axioms Opn.not_isOddPerfect_le_1000000

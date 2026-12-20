@@ -1,10 +1,9 @@
-# Odd perfect numbers in Lean 4: Euler's form and Steuerwald's theorem
+# Odd perfect numbers in Lean 4: Bounded non-existence up to 10⁶, Euler's form, and Steuerwald's theorem
 
-A Lean 4 + Mathlib formalization of two classical necessary conditions on odd perfect numbers. This is formalization work: it checks known theorems in the Lean kernel. It does not prove anything new about odd perfect numbers, and the existence of an odd perfect number remains open.
+A Lean 4 + Mathlib formalization of classical necessary conditions on odd perfect numbers (Euler's form, Steuerwald's 1937 theorem, and the cyclotomic divisibility lemma) together with a kernel-checked bounded non-existence theorem eliminating all odd perfect numbers up to 1,000,000 (`Opn/BoundedNonExistence.lean`). The bounded result is a finite elimination up to 1,000,000, not a general disproof; the existence of an odd perfect number remains open.
 
 - Repository: https://github.com/BenFrohman/opn-euler-steuerwald-lean
-- Pull request: [#14](https://github.com/BenFrohman/opn-euler-steuerwald-lean/pull/14) (branch `bridge/nat-perfect`, based on main `e890d49`)
-- Checked commit: [`2960ebab2e34b30d2a1610a030df3884b5e7f68a`](https://github.com/BenFrohman/opn-euler-steuerwald-lean/commit/2960ebab2e34b30d2a1610a030df3884b5e7f68a) (previous green PR #14 head; CI checked the PR merge commit `25b74732343d23138aa84c89a876b18be8d1f847`, 2026-12-16, CT). The later PR #14 commit adds the reserved new-version DOI 10.5281/zenodo.25296104 to the paper and updates this README; it is checked by its own CI runs and by the merge commit on main.
+- Release / DOI: Version 1.0.3 — [10.5281/zenodo.25456443](https://doi.org/10.5281/zenodo.25456443) (concept DOI [10.5281/zenodo.24611531](https://doi.org/10.5281/zenodo.24611531))
 - Toolchain: `leanprover/lean4:v4.30.0`, Mathlib tag `v4.30.0`
 - Code licence: Apache-2.0 (see [LICENSE](LICENSE) and [NOTICE](NOTICE)). The paper in `docs/` is CC BY 4.0.
 - Author: Benjamin Stanley Frohman, Independent Researcher, Texas, United States (ORCID 0009-0006-7068-3718)
@@ -102,6 +101,18 @@ theorem Opn.exists_ordinary_exponent_ge_two_of_odd_and_perfect {n : ℕ} (hodd :
 
 The bridge lemma `Opn.isOddPerfect_iff_nat_perfect` is proved with Mathlib's `Nat.perfect_iff_sum_divisors_eq_two_mul` (`h : 0 < n`) and `ArithmeticFunction.sigma_one_apply`. `prime_dvd_cyclotomic` does not mention odd perfect numbers, so it needs no `Nat.Perfect` version.
 
+## Bounded non-existence up to 1,000,000 (`Opn/BoundedNonExistence.lean`)
+
+Combining Euler's form, Steuerwald's theorem (1937), and the divisor-sum constraint `(p + 1) / 2 ∣ m ^ 2`, a pure Lean kernel reduction (`decide`, zero `native_decide`, standard axioms only) rules out all candidates with `n ≤ 1_000_000`:
+
+```lean
+theorem Opn.no_odd_perfect_le_1000000 : ∀ n ≤ 1000000, ¬ (Odd n ∧ n.Perfect)
+
+theorem Opn.not_isOddPerfect_le_1000000 : ∀ n ≤ 1000000, ¬ IsOddPerfect n
+```
+
+Supporting lemmas in `Opn/BoundedNonExistence.lean`: `Opn.sigma_euler_form_eq`, `Opn.half_succ_prime_dvd_sq`, `Opn.sumDivisorsSq_eq`, and `Opn.checkAllM_1000000` (depends on no axioms).
+
 ## What is not claimed
 
 - Nothing here proves or refutes the existence of an odd perfect number, and no theorem assumes one exists. Each result is a necessary condition on a hypothetical odd perfect number.
@@ -150,16 +161,35 @@ CI also reports compiler warnings (deprecated `push_neg`, unused variables); the
 
 ## Semantics lock ("Truth Gate")
 
-`Opn/Semantics.lean` restates each of the five main theorems above in Mathlib vocabulary only (`paper_claim_<id>`, with a verbatim quote from the paper and the paper's sha256 `a04301fb4b06414031b46752c0444233365d194168196c7b8e8ad784f4462096`), and proves `formal_claim_<id> ↔ paper_claim_<id>` in both directions (not by `Iff.rfl`). The lock is pinned in `truth-gate.lock.json` and checked by the [Truth Gate run](https://github.com/BenFrohman/opn-euler-steuerwald-lean/actions/runs/49821278789) on PR #14, which passed. In PR #14 the paper's sentence "Every restatement was approved by the author on 2026-12-09" was removed, a visible date (December 16, 2026, CT) was added, and the lock was re-pinned to the new paper sha256 `e075a260251264f0575c34e977ae943a5ff7fd0beaa7c00e3d6880eca84a498f`, with no locked statement changed. The DOI placeholder was then replaced by the reserved new-version DOI 10.5281/zenodo.25296104, and the lock was re-pinned to the paper sha256 `a04301fb4b06414031b46752c0444233365d194168196c7b8e8ad784f4462096`, again with no locked statement changed (APPROVED UNDER STANDING RULE OF 2026-12-15). See [TRUTH_GATE.md](TRUTH_GATE.md).
+`Opn/Semantics.lean` restates each of the seven headline results (five classical theorems/corollaries plus `Opn.no_odd_perfect_le_1000000` and `Opn.not_isOddPerfect_le_1000000`) in Mathlib vocabulary only (`paper_claim_<id>`, with verbatim quotes from `docs/opn_formalization_preprint.tex` and paper sha256 `a905503021487ba61930fe74c2786979f93488be41dcf4e4f75baed0d0e363ac`), and proves `formal_claim_<id> ↔ paper_claim_<id>` in both directions (never by `Iff.rfl`). The lock is pinned in `truth-gate.lock.json` and checked by the Truth Gate workflow on every push and pull request to `main`. See [TRUTH_GATE.md](TRUTH_GATE.md).
 
 ## Rebuild
 
 ```
-git clone https://github.com/BenFrohman/opn-euler-steuerwald-lean.git && cd opn-euler-steuerwald-lean && git checkout 2960ebab2e34b30d2a1610a030df3884b5e7f68a && lake exe cache get && lake build && lake env lean AxiomsCheck.lean
+git clone https://github.com/BenFrohman/opn-euler-steuerwald-lean.git && cd opn-euler-steuerwald-lean && lake exe cache get && lake build && lake env lean AxiomsCheck.lean
 ```
 
 (Requires `elan`; the toolchain is read from `lean-toolchain`.)
 
-## Licence and citation
+## Licence
 
-Lean code, scripts and workflows: Apache-2.0. Paper: CC BY 4.0. Any use must retain the NOTICE and credit the author. See [CITATION.cff](CITATION.cff).
+Lean code, scripts and workflows: Apache-2.0 (see [LICENSE](LICENSE) and [NOTICE](NOTICE)). Paper (`docs/opn_formalization_preprint.tex`): CC BY 4.0 (see [LICENSE-paper](LICENSE-paper)). See also [SECURITY.md](SECURITY.md) and [AUTHORS.md](AUTHORS.md).
+
+## Citation
+
+If you use this formalization or paper, please cite it via [CITATION.cff](CITATION.cff) or the Zenodo record:
+
+- **Zenodo DOI (v1.0.3):** [https://doi.org/10.5281/zenodo.25456443](https://doi.org/10.5281/zenodo.25456443)
+- **Concept DOI (all versions):** [https://doi.org/10.5281/zenodo.24611531](https://doi.org/10.5281/zenodo.24611531)
+
+```bibtex
+@software{frohman2026opn,
+  author       = {Frohman, Benjamin Stanley},
+  title        = {Odd Perfect Numbers in Lean 4: Bounded Non-Existence up to 10^6, Euler's Form, Steuerwald's Theorem, and Cyclotomic Divisibility},
+  year         = {2026},
+  version      = {1.0.3},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25456443},
+  url          = {https://doi.org/10.5281/zenodo.25456443}
+}
+```
