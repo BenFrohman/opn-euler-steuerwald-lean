@@ -6,9 +6,10 @@ Authors: Benjamin Stanley Frohman
 
 import Opn.Basic
 import Opn.NatPerfect
+import Opn.BoundedNonExistence
 
 /-!
 # Opn
 
-Library root; imports `Opn.Basic` and `Opn.NatPerfect`.
+Library root; imports `Opn.Basic`, `Opn.NatPerfect`, and `Opn.BoundedNonExistence`.
 -/
