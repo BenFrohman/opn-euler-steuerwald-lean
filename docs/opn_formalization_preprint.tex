@@ -2,6 +2,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{hyperref}
+\usepackage{xurl}
 \usepackage{geometry}
 \geometry{margin=1in}
 
@@ -9,34 +10,41 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
 
-\title{Machine-Checked Formalization of Euler's Form for Odd Perfect Numbers,\\Steuerwald's Theorem and the Cyclotomic Divisibility Lemma}
+\title{Machine-Checked Bounded Non-Existence of Odd Perfect Numbers up to $10^{6}$,\\with Euler's Form, Steuerwald's Theorem and the Cyclotomic Divisibility Lemma}
 \author{Benjamin Stanley Frohman\\{\small Independent Researcher, Texas, United States}\\
 {\small ORCID: 0009-0006-7068-3718}}
-\date{December 16, 2026 (CT)\\[2pt]\normalsize DOI: 10.5281/zenodo.25296104}
+\date{20 December 2026\\[2pt]\normalsize Version 1.0.3 $\cdot$ DOI: \href{https://doi.org/10.5281/zenodo.25456443}{10.5281/zenodo.25456443}}
 
 \begin{document}
+\sloppy
 \maketitle
 
 \begin{abstract}
-We present a Lean~4 + Mathlib formalization of a lemma and four theorems on odd perfect
-numbers: the cyclotomic divisibility lemma, Euler's theorem that every odd perfect number has the form
-$p^{\alpha}m^{2}$, Steuerwald's theorem (1937) in a version that assumes the Euler form and in a
-version for numbers of an explicit shape, and a corollary. All five statements are proved in Lean with no
-\texttt{sorry} and only the standard axioms. This does not settle whether an odd perfect number exists:
-that question remains open, and nothing here bears on it beyond the necessary conditions below.
+We present a Lean~4 + Mathlib~\cite{moura2021lean4,mathlib2020} formalization of results on odd
+perfect numbers (pinned toolchain \texttt{leanprover/lean4:v4.30.0}). It includes the cyclotomic
+divisibility lemma, Euler's theorem~\cite{euler1849} that every odd perfect number has the form
+$p^{\alpha}m^{2}$, Steuerwald's theorem (1937)~\cite{steuerwald1937} in a version that assumes the
+Euler form and in a version for numbers of an explicit shape, and a corollary. It adds a
+kernel-checked bounded non-existence theorem: no integer $n\le 1{,}000{,}000$ is an odd perfect
+number. The bounded theorem combines Euler's form, Steuerwald's theorem and the divisor-sum
+constraint $(p+1)/2\mid m^{2}$ to reduce the search to finitely many candidates, and a pure kernel
+computation (\texttt{decide}) eliminates every one of them. All statements are proved in Lean with
+no \texttt{sorry} and only the standard axioms. This does not settle whether an odd perfect number
+exists: that question remains open, and the new result is a bound, not a disproof.
 \end{abstract}
 
 \section{Definitions}
 A positive integer $n$ is \emph{perfect} if $\sigma(n)=2n$, where $\sigma(n)$ is the sum of the
 positive divisors of $n$. It is an \emph{odd perfect number} if in addition $n$ is odd. No odd perfect
-number is known, and whether one exists is an open problem. Everything below is therefore a
-statement about a hypothetical $n$; each theorem is a necessary condition.
+number is known, and whether one exists is an open problem. The results of Section~\ref{sec:statements} are therefore
+statements about a hypothetical $n$; each of them is a necessary condition. Section~\ref{sec:bounded}
+proves a bounded non-existence result.
 
 An odd perfect number $n$ is \emph{in Euler form} if $n=p^{\alpha}m^{2}$ with $p$ prime,
-$p\equiv\alpha\equiv1\pmod 4$ and $\gcd(p,m)=1$. The primes dividing $m$ are the
+$p\equiv\alpha\equiv1\pmod 4$ and $\gcd(p,m)=1$~\cite{euler1849}. The primes dividing $m$ are the
 \emph{ordinary primes}. In the formalization, \lean{EulerForm} packages these data.
 
-\section{Statements}
+\section{Statements}\label{sec:statements}
 Each theorem below is proved in Lean; the Lean name is given in the header.
 
 \begin{theorem}[Cyclotomic divisibility lemma, \lean{prime_dvd_cyclotomic}]\label{thm:cyclotomic}
@@ -62,8 +70,8 @@ Every odd perfect number is divisible by $q^{4}$ for some odd prime $q$.
 Theorem~\ref{thm:steuerwald} takes the Euler form as a hypothesis. Theorem~\ref{thm:steuerwald1937} is the
 case of numbers of the displayed shape, whose ordinary primes are exactly $q_1,\dots,q_k$, each to the
 exponent $2$; it does not need Theorem~\ref{thm:euler}. Theorem~\ref{thm:euler} shows that every odd perfect
-number has an Euler form, and Corollary~\ref{cor:fourth} follows from Theorems~\ref{thm:euler}
-and~\ref{thm:steuerwald}.
+number has an Euler form~\cite{euler1849}, and Corollary~\ref{cor:fourth} follows from Theorems~\ref{thm:euler}
+and~\ref{thm:steuerwald}~\cite{steuerwald1937}.
 
 \section{Proof outline (as formalized)}
 Write $u=(p+1)/2$. Since $\alpha$ is odd, $(p+1)\mid\sigma(p^\alpha)\mid 2n$, so $u\mid n$.
@@ -72,12 +80,73 @@ divides $2n$, hence divides $n$ (it is odd). A prime divisor of $q^2+q+1$ is $3$
 (the case $r=3$ of Theorem~\ref{thm:cyclotomic}, proved separately in Lean), which gives $3\mid n$, then $13=\sigma(3^2)\mid n$. The finite chains
 $7\to19\to127$ (for $p=13$), $13,31\to331$ (for $p=61$), $7,13,61$ (for $p=97$), and $13,61,97$
 (otherwise) produce three distinct ordinary primes $q$ with $3\mid q^2+q+1$, so $27\mid n$,
-contradicting that $3$ occurs to the exponent $2$. This is the elementary argument of F.~Petrov
+contradicting that $3$ occurs to the exponent $2$. This is the elementary argument of F.~Petrov~\cite{petrov2023mo}
 (MathOverflow question 441971). Euler's theorem (Theorem~\ref{thm:euler}) is proved from the parity of
 $\sigma(r^a)$ for odd primes $r$: since $\sigma(n)=2n$ is even, some prime $p$ has an odd exponent
 $\alpha$; two such primes would give $4\mid\sigma(n)=2n$, which is impossible for odd $n$, so all other
 exponents are even and $n=p^{\alpha}m^{2}$ with $\gcd(p,m)=1$. Finally $\sigma(p^\alpha)\equiv2\pmod 4$,
 which forces $p\equiv1$ and $\alpha\equiv1\pmod 4$.
+
+\section{Bounded non-existence up to $1{,}000{,}000$}\label{sec:bounded}
+The results in this section are formalized in \texttt{Opn/BoundedNonExistence.lean} using Lean~4
+(\texttt{leanprover/lean4:v4.30.0}) and Mathlib~\cite{moura2021lean4,mathlib2020}.
+
+\begin{theorem}[Bounded non-existence, \lean{Opn.no_odd_perfect_le_1000000}]\label{thm:bounded}
+For every integer $n\le 1{,}000{,}000$, it is not the case that $n$ is odd and $n$ is perfect.
+\end{theorem}
+
+\begin{corollary}[\lean{Opn.not_isOddPerfect_le_1000000}]\label{cor:bounded}
+For every integer $n\le 1{,}000{,}000$, $n$ does not satisfy the repository's predicate \lean{IsOddPerfect}.
+\end{corollary}
+
+Corollary~\ref{cor:bounded} follows from Theorem~\ref{thm:bounded} because \texttt{IsOddPerfect n} is
+equivalent to ``$n$ is odd and $n$ is perfect'' (\lean{Opn.isOddPerfect_iff_nat_perfect}).
+
+\subsection{Proof outline (as formalized)}
+Suppose $n\le 1{,}000{,}000$ is odd and perfect. By Euler's theorem~\cite{euler1849}, $n=p^{\alpha}m^{2}$ with $p$ prime,
+$p\equiv\alpha\equiv 1\pmod 4$ and $\gcd(p,m)=1$, so $p\ge 5$, and $m$ is positive and odd. Since
+$p\le p^{\alpha}$, we get $p\,m^{2}\le n\le 1{,}000{,}000$, hence $m\le 447$. By Steuerwald's theorem~\cite{steuerwald1937}
+some odd prime $q$ dividing $m$ has exponent at least $2$ in $m$, so $q^{2}\mid m$ and $m\ge 9$.
+Together with $m\le 447$ this gives $q\le 19$, so $m$ is divisible by $9$, $25$, $49$, $121$, $169$,
+$289$ or $361$. Since $\alpha\ge 1$ and $\alpha\equiv 1\pmod 4$, and $\alpha\ge 9$ would force
+$n\ge 5^{9}\cdot 81>1{,}000{,}000$, we have $\alpha\in\{1,5\}$.
+
+Two further facts are proved in the same module. First, $\sigma(p^{\alpha})\,\sigma(m^{2})=2\,p^{\alpha}m^{2}$
+(\lean{Opn.sigma_euler_form_eq}). Second, $d:=(p+1)/2$ divides $m^{2}$
+(\lean{Opn.half_succ_prime_dvd_sq}), because $p+1$ divides $\sigma(p^{\alpha})$, hence divides $2n$, and
+$\gcd(p,p+1)=1$.
+
+The checker enumerates the odd $m$ with $1\le m\le 447$ that are divisible by the square of an odd
+prime at most $19$. For each such $m$ it computes $\sigma(m^{2})$ with a fast $O(m)$ routine, proved
+equal to $\sigma(m^{2})$ for $0<m\le 1024$ (\lean{Opn.sumDivisorsSq_eq}). For every divisor $d$ of
+$m^{2}$ it sets $p=2d-1$ and rejects the candidate unless $p\equiv 1\pmod 4$, $\gcd(p,m)=1$ and
+$p\,m^{2}\le 1{,}000{,}000$; otherwise it checks that
+$\sigma(p)\,\sigma(m^{2})\ne 2\,p\,m^{2}$, and, when $p^{5}m^{2}\le 1{,}000{,}000$, that
+$\sigma(p^{5})\,\sigma(m^{2})\ne 2\,p^{5}m^{2}$. The enumeration of all such $m$ succeeds:
+\lean{Opn.checkAllM_1000000} is proved by \texttt{decide}, evaluated by the Lean kernel. Applying it
+to the $m$ and $d$ of the hypothetical $n$ contradicts the perfection equation for $\alpha=1$ and for
+$\alpha=5$.
+
+\subsection{Verification}
+Official GitHub Actions workflows on toolchain \texttt{leanprover/lean4:v4.30.0} (Mathlib
+\texttt{v4.30.0}) verify every module of the repository: Lean CI, Kernel certificate, Truth Gate,
+Paper PDF, Citation check, Layout and headers, and Lean header. Lean CI audits every theorem in all
+13 built modules with no \texttt{sorry}, \texttt{admit} or \texttt{native\_decide}. The official
+\texttt{\#print axioms} output is:
+\begin{itemize}
+\item \lean{Opn.checkAllM_1000000} does not depend on any axioms.
+\item \lean{Opn.no_odd_perfect_le_1000000}, \lean{Opn.not_isOddPerfect_le_1000000},
+ \lean{Opn.sigma_euler_form_eq}, \lean{Opn.half_succ_prime_dvd_sq} and \lean{Opn.sumDivisorsSq_eq}
+ depend on axioms: [\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}].
+\end{itemize}
+The kernel certificate replays all 13 modules, including \texttt{Opn.BoundedNonExistence}, through
+the external checker \texttt{leanchecker}, with 0 failures. To reproduce the build:
+\begin{verbatim}
+git clone https://github.com/BenFrohman/opn-euler-steuerwald-lean
+cd opn-euler-steuerwald-lean
+lake exe cache get
+lake build
+\end{verbatim}
 
 \section{Formalization status}
 \begin{itemize}
@@ -94,14 +163,49 @@ which forces $p\equiv1$ and $\alpha\equiv1\pmod 4$.
 \item The mod-3 fact used in the chain is the true statement $q\equiv 1 \pmod 3 \Rightarrow 3\mid 1+q+q^2$
  (\texttt{Opn.three\_dvd\_phi3}). The statement with only $3\nmid q$ is false ($q=2$ gives $7$) and is not used.
  Also proved: no prime power $p^\alpha$ with $p\ge 3$ is perfect (\texttt{no\_prime\_pow\_perfect}).
-\item Each of the five theorems has an entry in the Truth Gate lock (\texttt{Opn/Semantics.lean},
- \texttt{truth-gate.lock.json}). The lock states each theorem again in Mathlib vocabulary only and proves
- that this restatement is equivalent to the Lean statement.
+\item Each of the seven headline results (Theorems~\ref{thm:cyclotomic}--\ref{thm:steuerwald1937},
+ Corollary~\ref{cor:fourth}, Theorem~\ref{thm:bounded}, and Corollary~\ref{cor:bounded}) has an
+ entry in the Truth Gate lock (\texttt{Opn/Semantics.lean}, \texttt{truth-gate.lock.json}). The lock
+ states each result again in Mathlib vocabulary only and proves that this restatement is equivalent
+ to the Lean statement.
 \end{itemize}
 
 \section{What is not claimed}
-The existence of an odd perfect number is open and is not claimed or refuted. No bound on an odd perfect
-number is proved here. Ochem and Rao (2012) showed that an odd perfect number exceeds $10^{1500}$; this
-is a cited result and is not formalized here.
+The existence of an odd perfect number is open and is not claimed or refuted. Theorem~\ref{thm:bounded}
+rules out odd perfect numbers only up to $1{,}000{,}000$; it says nothing about larger $n$. Ochem and
+Rao (2012)~\cite{ochemrao2012} showed that an odd perfect number exceeds $10^{1500}$; this is a cited
+result and is not formalized here.
+
+\begin{thebibliography}{9}
+
+\bibitem{euler1849}
+L.~Euler, \emph{Tractatus de numerorum doctrina}, in \emph{Commentationes Arithmeticae Collectae},
+Vol.~2, Imperial Academy of Sciences, St.~Petersburg, 1849, pp.~503--575 (posthumous).
+
+\bibitem{steuerwald1937}
+R.~Steuerwald, \emph{Versch\"arfung einer notwendigen Bedingung f\"ur die Existenz einer ungeraden
+vollkommenen Zahl}, Sitzungsberichte der Mathematisch-Naturwissenschaftlichen Abteilung der
+Bayerischen Akademie der Wissenschaften zu M\"unchen (1937), 69--72.
+
+\bibitem{ochemrao2012}
+P.~Ochem and M.~Rao, \emph{Odd perfect numbers are greater than $10^{1500}$}, Mathematics of
+Computation \textbf{81} (2012), no.~279, 1869--1877.
+
+\bibitem{petrov2023mo}
+F.~Petrov, Answer to \emph{Simple proof that an odd perfect number cannot have the form
+$p^a q_1^2 \cdots q_k^2$}, MathOverflow question 441971, 2023,
+\url{https://mathoverflow.net/questions/441971}.
+
+\bibitem{moura2021lean4}
+L.~de Moura and S.~Ullrich, \emph{The Lean 4 Theorem Prover and Programming Language}, in
+\emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer Science \textbf{12699}, Springer,
+2021, pp.~625--635.
+
+\bibitem{mathlib2020}
+The mathlib Community, \emph{The Lean Mathematical Library}, in \emph{Proceedings of the 9th ACM
+SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, 2020,
+pp.~367--381.
+
+\end{thebibliography}
 
 \end{document}

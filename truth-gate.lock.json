@@ -3,7 +3,7 @@
   "repo": "BenFrohman/opn-euler-steuerwald-lean",
   "toolchain": "leanprover/lean4:v4.30.0",
   "semantics": "Opn/Semantics.lean",
-  "generatedAtCommit": "d0fd59ebc4c6d4bec7323e1f88abeef30d7464a4",
+  "generatedAtCommit": "423ee51207b04313930b79fe01e93d9def06bc69",
   "approval": {
     "status": "APPROVED",
     "approver": "Benjamin Stanley Frohman (ORCID 0009-0006-7068-3718)",
@@ -23,13 +23,13 @@
   ],
   "paper": {
     "path": "docs/opn_formalization_preprint.tex",
-    "sha256": "a04301fb4b06414031b46752c0444233365d194168196c7b8e8ad784f4462096"
+    "sha256": "a905503021487ba61930fe74c2786979f93488be41dcf4e4f75baed0d0e363ac"
   },
   "open": {
     "ExistenceOfOddPerfectNumber": "OPEN. Not proved, not refuted, not assumed anywhere. No theorem here says an odd perfect number exists or does not exist.",
     "note": "Ochem-Rao (2012, an odd perfect number exceeds 10^1500) is cited in the paper and is not formalized."
   },
-  "transcriptionRegionSha256": "359eb467affe3eb9c97cd077a755aa1b116ad3a11884d091550acef9e3c5c9bd",
+  "transcriptionRegionSha256": "a86ad2f6380593caa4eaa8affb2fd235594dc31d5e54948aa444750c9160f682",
   "entries": [
     {
       "id": "cyclotomic",
@@ -107,27 +107,37 @@
       "formalClaimSha256": "330a0a75706ef7faf30d5c0df38f83c3d03666b9f4912e8ffcf8090051a7b63a",
       "correspondenceSha256": "69e56c604d28c7789c329869f1a26f46caa9c8256493f0744ee39e0ffbda8bb4",
       "publicTheoremSha256": "c5e0f342486643daf24ac83fe11ba995748992f8f323905b3d65c5ea950388ed"
+    },
+    {
+      "id": "bounded",
+      "approval": "APPROVED",
+      "leanTheorem": "Opn.no_odd_perfect_le_1000000",
+      "publicTheorem": "Opn.Semantics.no_odd_perfect_le_1000000_locked",
+      "paperLabel": "thm:bounded",
+      "status": "Proved outright: no integer n <= 1,000,000 is both odd and perfect (Nat.Perfect). Bounded elimination only; general existence remains open.",
+      "quotes": [
+        "For every integer $n\\le 1{,}000{,}000$, it is not the case that $n$ is odd and $n$ is perfect."
+      ],
+      "paperClaimSha256": "6d5f41113d2725a4b61910455e26a268d8f21850426acc5a78492f4ff8a95d47",
+      "formalClaimSha256": "bda84755b15d2e8d501e4b539667e2aaf45f1f73c3e41495579012686f30ae32",
+      "correspondenceSha256": "3f30d3bfb831fa598d4a2fa96df435e5819f64954f5d3bdb87bf9fa204d90d3a",
+      "publicTheoremSha256": "d5abd88b00485c497bd04ca879689b5b1dc9bf7e62554e3095a6ee7eec967c53"
+    },
+    {
+      "id": "bounded_isoddperfect",
+      "approval": "APPROVED",
+      "leanTheorem": "Opn.not_isOddPerfect_le_1000000",
+      "publicTheorem": "Opn.Semantics.not_isOddPerfect_le_1000000_locked",
+      "paperLabel": "cor:bounded",
+      "status": "Proved outright: no integer n <= 1,000,000 satisfies IsOddPerfect. Bounded elimination only; general existence remains open.",
+      "quotes": [
+        "A positive integer $n$ is \\emph{perfect} if $\\sigma(n)=2n$, where $\\sigma(n)$ is the sum of the",
+        "For every integer $n\\le 1{,}000{,}000$, $n$ does not satisfy the repository's predicate \\lean{IsOddPerfect}."
+      ],
+      "paperClaimSha256": "3a8eb2a39699ff901bd6727a51731e3dbcd6122b1048f5e81d22a034116806fc",
+      "formalClaimSha256": "342b88e428323c58f4d9823daedcb6e6ab4aee914246d49064a634afbd4091ef",
+      "correspondenceSha256": "9535a9965317f21f1484242b8e2cd027caaabde6a4326b2744cd626c9d89b0bc",
+      "publicTheoremSha256": "a6fc40d7d959d51896cf232a29c5725f55abe6bde57c33ed48de700cf7e7322b"
     }
-  ],
-  "repin": {
-    "date": "2026-12-16",
-    "status": "APPROVED UNDER STANDING RULE OF 2026-12-15",
-    "change": "Paper docs/opn_formalization_preprint.tex: the DOI placeholder on the date line was replaced by the reserved new-version DOI 10.5281/zenodo.25296104 (new version of 10.5281/zenodo.25035963, concept 24611531). The visible date December 16, 2026 (CT) is unchanged and matches the draft record date 2026-12-16. The paper prints no version number.",
-    "previousPaperSha256": "e075a260251264f0575c34e977ae943a5ff7fd0beaa7c00e3d6880eca84a498f",
-    "paperSha256": "a04301fb4b06414031b46752c0444233365d194168196c7b8e8ad784f4462096",
-    "statementsChanged": false,
-    "note": "Re-pin of the paper sha256 only. No locked statement, paper_claim, formal_claim, correspondence, public theorem or quote changed; only the @sha256 provenance lines in the paper_claim doc comments were updated to the new paper sha256 (which also changes transcriptionRegionSha256, since that region contains those lines). Recorded APPROVED UNDER STANDING RULE OF 2026-12-15. The 2026-12-09 approval of the 5 transcriptions above is kept as recorded.",
-    "previousRepin": {
-      "date": "2026-12-16",
-      "approver": "Benjamin Stanley Frohman (ORCID 0009-0006-7068-3718)",
-      "approvedBy": "Benjamin Stanley Frohman",
-      "approvedAt": "2026-12-16 08:26 CT",
-      "quote": "Yes, remove the approval line and re-pin the Truth Gate lock",
-      "change": "Paper docs/opn_formalization_preprint.tex: removed the sentence 'Every restatement was approved by the author on 2026-12-09.'; added the visible date December 16, 2026 (CT) and a DOI TODO line (new-version DOI not yet reserved by Zenodo).",
-      "previousPaperSha256": "7f578ce6b6da81b289c5a98e860084b14707d3e32ce2c87c16d0cea14962d7bc",
-      "paperSha256": "e075a260251264f0575c34e977ae943a5ff7fd0beaa7c00e3d6880eca84a498f",
-      "statementsChanged": false,
-      "note": "Re-pin of the paper sha256 only, approved by Benjamin Stanley Frohman in his own typed words on 2026-12-16 at 08:26 CT. No locked statement, paper_claim, formal_claim, correspondence, public theorem or quote changed; only the @sha256 provenance lines in the paper_claim doc comments were updated to the new paper sha256. The 2026-12-09 approval of the 5 transcriptions above is kept as recorded."
-    }
-  }
+  ]
 }

@@ -1,7 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this formalization, please cite it as below."
-title: "Odd Perfect Numbers: Euler Form, Steuerwald, and Cyclotomic Lemmas (Lean 4 formalization)"
+title: "Odd Perfect Numbers in Lean 4: Bounded Non-Existence up to 10^6, Euler's Form, Steuerwald's Theorem, and Cyclotomic Divisibility"
 type: software
+version: "1.0.3"
+date-released: "2026-12-20"
 authors:
   - family-names: Frohman
     given-names: Benjamin Stanley
@@ -11,4 +13,4 @@ authors:
 license: Apache-2.0
 repository-code: "https://github.com/BenFrohman/opn-euler-steuerwald-lean"
 url: "https://github.com/BenFrohman/opn-euler-steuerwald-lean"
-doi: 10.5281/zenodo.25296104
+doi: 10.5281/zenodo.25456443

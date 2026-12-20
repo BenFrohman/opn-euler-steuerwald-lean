@@ -16,6 +16,8 @@ ENTRIES = [
     ("steuerwald", "steuerwald", "steuerwald_locked", "thm:steuerwald"),
     ("steuerwald1937", "Opn.steuerwald_1937", "steuerwald_1937_locked", "thm:steuerwald1937"),
     ("fourth", "Opn.exists_prime_pow_four_dvd_of_odd_perfect", "exists_prime_pow_four_dvd_of_odd_perfect_locked", "cor:fourth"),
+    ("bounded", "Opn.no_odd_perfect_le_1000000", "no_odd_perfect_le_1000000_locked", "thm:bounded"),
+    ("bounded_isoddperfect", "Opn.not_isOddPerfect_le_1000000", "not_isOddPerfect_le_1000000_locked", "cor:bounded"),
 ]
 NOTES = {
     "cyclotomic": "Proved outright. A prime l dividing 1 + q + ... + q^(r-1) (r, q, l prime) is r or 1 mod r.",
@@ -23,6 +25,8 @@ NOTES = {
     "steuerwald": "Proved outright. The Euler form is an explicit hypothesis, as in the paper: not every ordinary prime has exponent exactly 2.",
     "steuerwald1937": "Proved outright. No odd perfect number is p^a q_1^2 ... q_k^2 (Euler conditions on p, a; q_i distinct odd primes != p).",
     "fourth": "Proved outright, from Euler's theorem and Steuerwald: every odd perfect number is divisible by q^4 for some odd prime q.",
+    "bounded": "Proved outright: no integer n <= 1,000,000 is both odd and perfect (Nat.Perfect). Bounded elimination only; general existence remains open.",
+    "bounded_isoddperfect": "Proved outright: no integer n <= 1,000,000 satisfies IsOddPerfect. Bounded elimination only; general existence remains open.",
 }
 sha = lambda b: hashlib.sha256(b).hexdigest()
 sem = open(SEM_PATH, encoding="utf-8").read()
